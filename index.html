@@ -1,12 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#10100e">
-<meta name="description" content="GHOST FITNESS - تدريب كمال الأجسام واللياقة البدنية. بناء العضلات وخسارة الدهون وتطوير الأداء في الخرج، السعودية.">
-<title>GHOST FITNESS | Mohammed Abdelqader</title>
+<meta name="description" content="FILTAR FITNESS - تدريب كمال الأجسام واللياقة البدنية والإعداد البدني للاعبي كرة القدم. بناء العضلات، الرشاقة، السرعة، والقوة الانفجارية في الخرج، السعودية.">
+<title>FILTAR FITNESS | Mohammed Abdelqader</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -42,7 +41,14 @@ header{
   align-items:center;justify-content:space-between;
   gap:20px;
 }
-.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:22px;font-weight:900;letter-spacing:1px;
+}
+.logo img{
+  height:42px;width:42px;object-fit:contain;
+  border-radius:6px;
+}
 .logo span{color:var(--gold)}
 nav{display:flex;align-items:center;gap:25px}
 nav a{font-size:13px;color:#d3cec4;transition:.2s}
@@ -83,6 +89,11 @@ section{padding:90px 0}
 .section-title{font-size:36px;margin:10px 0}
 .section-title span{color:var(--gold)}
 .section-desc{color:var(--muted);line-height:2;max-width:650px}
+.subsection-title{
+  margin:55px 0 8px;
+  font-size:25px;font-weight:800;
+}
+.subsection-title span{color:var(--gold)}
 .about-grid{
   display:grid;grid-template-columns:1fr 1fr;
   gap:55px;align-items:center;
@@ -101,12 +112,20 @@ section{padding:90px 0}
   display:grid;grid-template-columns:repeat(3,1fr);
   gap:18px;margin-top:35px;
 }
+.fitness-cards{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:18px;margin-top:25px;
+}
 .card{
   padding:30px;background:#22221d;
   border:1px solid #ffffff12;border-radius:8px;
   transition:.25s;
 }
 .card:hover{border-color:var(--gold);transform:translateY(-5px)}
+.card-highlight{
+  border-color:#d5ad6345;
+  background:linear-gradient(180deg,#26241c 0%,#22221d 100%);
+}
 .number{color:var(--gold);font-size:30px;font-weight:900}
 .card h3{margin:12px 0}
 .card p{color:var(--muted);line-height:2;font-size:14px}
@@ -146,11 +165,14 @@ details p{color:var(--muted);line-height:2}
 }
 .contact p{color:#c5c0b7;line-height:2}
 .contact .section-desc{margin:15px auto}
+.contact .actions{justify-content:center}
 footer{
   padding:28px 0;text-align:center;
   border-top:1px solid #ffffff15;
   color:var(--muted);font-size:13px;
+  line-height:1.9;
 }
+footer a{color:var(--gold)}
 .whatsapp{
   position:fixed;bottom:22px;left:22px;
   z-index:20;width:57px;height:57px;
@@ -166,12 +188,12 @@ footer{
   .hero{min-height:600px;background-position:60% center}
   .hero-content{padding:75px 0}
   .about-grid,.cards{grid-template-columns:1fr}
-  .process-grid{grid-template-columns:1fr 1fr}
+  .fitness-cards,.process-grid{grid-template-columns:1fr 1fr}
   .about-image{height:320px}
   section{padding:65px 0}
 }
 @media(max-width:450px){
-  .process-grid{grid-template-columns:1fr}
+  .fitness-cards,.process-grid{grid-template-columns:1fr}
   .section-title{font-size:29px}
   .hero p{font-size:15px}
 }
@@ -182,10 +204,14 @@ footer{
 
 <header>
   <div class="container nav">
-    <a class="logo" href="#home">GHOST<span> FITNESS</span></a>
+    <a class="logo" href="#home">
+      <img src="logo.png" alt="شعار FILTAR FITNESS" onerror="this.style.display='none'">
+      <div>FILTAR<span> FITNESS</span></div>
+    </a>
     <nav>
       <a href="#about">من أنا</a>
       <a href="#services">التدريب</a>
+      <a href="#fitness">اللياقة وكرة القدم</a>
       <a href="#process">كيف أعمل</a>
       <a href="#experience">الخبرات</a>
       <a href="#contact">تواصل</a>
@@ -197,7 +223,7 @@ footer{
 <section class="hero" id="home">
   <div class="container">
     <div class="hero-content">
-      <div class="eyebrow">PERSONAL FITNESS COACHING</div>
+      <div class="eyebrow">PERSONAL FITNESS & ATHLETIC COACHING</div>
       <h1>اصنع قوتك.<br><span>وابنِ نسختك الأفضل.</span></h1>
       <p>
         التدريب ليس مجرد أوزان وتكرارات.
@@ -205,7 +231,7 @@ footer{
         خطتك تبدأ من هدفك، وتتطور مع كل خطوة.
       </p>
       <div class="actions">
-        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20GHOST%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8">
+        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8">
           ابدأ رحلتك الآن
         </a>
         <a class="btn btn-outline" href="#about">اكتشف المزيد</a>
@@ -220,7 +246,7 @@ footer{
       <div class="eyebrow">ABOUT THE COACH</div>
       <h2 class="section-title">من هو <span>المدرب؟</span></h2>
       <p class="section-desc">
-        محمد عبدالقادر، مدرب كمال أجسام ولياقة بدنية،
+        محمد عبدالقادر، مدرب كمال أجسام ولياقة بدنية وإعداد بدني،
         بخبرة خمس سنوات في المجال الرياضي.
       </p>
       <div class="about-text">
@@ -229,8 +255,8 @@ footer{
           من خلال التدريب الصحيح والالتزام والمتابعة.
         </p>
         <p>
-          أركز على التدريب بالمقاومة، بناء العضلات،
-          خسارة الدهون، وتحسين الأداء البدني،
+          أركز على التدريب بالمقاومة، بناء العضلات، خسارة الدهون،
+          وتطوير الأداء البدني والمهارات الحركية للرياضيين ولاعبي كرة القدم،
           وفق أهداف ومستوى كل متدرب.
         </p>
       </div>
@@ -249,6 +275,7 @@ footer{
     <p class="section-desc">
       اختر هدفك، وابدأ بخطة تدريب مناسبة لاحتياجاتك.
     </p>
+
     <div class="cards">
       <article class="card">
         <div class="number">01</div>
@@ -272,14 +299,44 @@ footer{
       </article>
       <article class="card">
         <div class="number">05</div>
-        <h3>تحسين اللياقة</h3>
-        <p>تطوير التحمل والقدرة البدنية واللياقة العامة.</p>
+        <h3>التحمل واللياقة العامة</h3>
+        <p>رفع كفاءة الجهاز الدوري التنفسي وتحسين القدرة البدنية اليومية.</p>
       </article>
       <article class="card">
         <div class="number">06</div>
         <h3>متابعة التقدم</h3>
         <p>متابعة الأداء والقياسات وتطور النتائج وتعديل الخطة عند الحاجة.</p>
       </article>
+    </div>
+
+    <div id="fitness">
+      <h3 class="subsection-title">تطوير اللياقة <span>والأداء الرياضي</span></h3>
+      <p class="section-desc">
+        برامج متخصصة لرفع الجاهزية البدنية داخل الملعب وتطوير عناصر الأداء الحركي.
+      </p>
+
+      <div class="fitness-cards">
+        <article class="card card-highlight">
+          <div class="number">01</div>
+          <h3>الرشاقة</h3>
+          <p>تطوير سرعة تغيير الاتجاه، التوازن الحركي، وسرعة الاستجابة تحت الضغط.</p>
+        </article>
+        <article class="card card-highlight">
+          <div class="number">02</div>
+          <h3>السرعة</h3>
+          <p>تحسين الانطلاقة الأولى، التسارع، والسرعة القصوى في المسافات القصيرة.</p>
+        </article>
+        <article class="card card-highlight">
+          <div class="number">03</div>
+          <h3>القوة الانفجارية</h3>
+          <p>تمارين البليومترك والقدرة العضلية لإنتاج أقصى قوة في أقل زمن ممكن.</p>
+        </article>
+        <article class="card card-highlight">
+          <div class="number">04</div>
+          <h3>الإعداد البدني للاعبي كرة القدم</h3>
+          <p>تأهيل بدني متكامل يشمل التحمل الهوائي، الجاهزية للمباريات، والوقاية من الإصابات.</p>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -348,11 +405,11 @@ footer{
       </details>
       <details>
         <summary>هل التدريب مخصص لبناء العضلات فقط؟</summary>
-        <p>لا، تشمل الأهداف بناء العضلات وخسارة الدهون وتحسين اللياقة وإعادة تشكيل الجسم.</p>
+        <p>لا، تشمل البرامج بناء العضلات، خسارة الدهون، الرشاقة، السرعة، القوة الانفجارية، والإعداد البدني للاعبي كرة القدم.</p>
       </details>
       <details>
         <summary>كيف أتواصل لبدء التدريب؟</summary>
-        <p>يمكنك التواصل مباشرة عبر واتساب لمناقشة هدفك والتعرف على تفاصيل التدريب.</p>
+        <p>يمكنك التواصل مباشرة عبر واتساب أو البريد الإلكتروني لمناقشة هدفك والتعرف على تفاصيل التدريب.</p>
       </details>
     </div>
   </div>
@@ -366,18 +423,24 @@ footer{
       حدد هدفك، وخذ الخطوة الأولى نحو نسخة أقوى من نفسك.
       يسعدني التواصل معك ومناقشة احتياجاتك التدريبية.
     </p>
-    <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20GHOST%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8">
-      تواصل عبر واتساب
-    </a>
-    <p>الخرج، المملكة العربية السعودية</p>
+    <div class="actions">
+      <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8">
+        تواصل عبر واتساب
+      </a>
+      <a class="btn btn-outline" href="mailto:Filtarboy@gmail.com">
+        Filtarboy@gmail.com
+      </a>
+    </div>
+    <p style="margin-top:20px">الخرج، المملكة العربية السعودية</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="container">
-    GHOST FITNESS © 2026 — جميع الحقوق محفوظة
-    <br>Mohammed Abdelqader | Personal Fitness Coach
+    FILTAR FITNESS © 2026 — جميع الحقوق محفوظة
+    <br>Mohammed Abdelqader | Personal Fitness & Athletic Coach
+    <br><a href="mailto:Filtarboy@gmail.com">Filtarboy@gmail.com</a>
   </div>
 </footer>
 
