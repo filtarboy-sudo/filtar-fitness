@@ -1,0 +1,23 @@
+{
+  "name": "FILTAR FITNESS",
+  "short_name": "FILTAR",
+  "start_url": "/filtar-fitness/",
+  "scope": "/filtar-fitness/",
+  "display": "standalone",
+  "background_color": "#0d0d0b",
+  "theme_color": "#0d0d0b",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "logo.png.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
