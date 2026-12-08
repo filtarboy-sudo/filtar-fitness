@@ -51,7 +51,7 @@ header{
   border-radius:6px;
 }
 .logo span{color:var(--gold)}
-nav{display:flex;align-items:center;gap:22px}
+nav{display:flex;align-items:center;gap:20px}
 nav a{font-size:13px;color:#d3cec4;transition:.2s}
 nav a:hover{color:var(--gold)}
 .btn{
@@ -109,7 +109,7 @@ section{padding:90px 0}
   color:var(--gold);font-size:18px;
   font-weight:800;margin-top:25px;
 }
-.services,.process{background:var(--panel)}
+.services,.process,.tracking{background:var(--panel)}
 .cards{
   display:grid;grid-template-columns:repeat(3,1fr);
   gap:18px;margin-top:35px;
@@ -131,6 +131,95 @@ section{padding:90px 0}
 .number{color:var(--gold);font-size:30px;font-weight:900}
 .card h3{margin:12px 0}
 .card p{color:var(--muted);line-height:2;font-size:14px}
+
+/* قسم شاشات المتابعة */
+.phones-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:40px;
+}
+.phone-frame{
+  background:#11110e;
+  border:3px solid #2f2c24;
+  border-radius:30px;
+  padding:16px;
+  box-shadow:0 20px 45px #00000080;
+}
+.phone-notch{
+  width:72px;height:6px;
+  background:#2f2c24;border-radius:99px;
+  margin:0 auto 14px;
+}
+.phone-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:10px;border-bottom:1px solid #ffffff12;
+  font-size:13px;font-weight:800;color:var(--gold);
+}
+.phone-body{padding-top:14px;font-size:12px}
+.macro-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:6px;margin:12px 0;text-align:center;
+}
+.macro-box{
+  background:#1d1c17;border:1px solid #ffffff10;
+  border-radius:10px;padding:8px 4px;
+}
+.macro-box strong{display:block;color:var(--gold);font-size:13px}
+.macro-box span{color:var(--muted);font-size:11px}
+.ing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:8px;margin-top:10px;text-align:center;
+}
+.ing-item{
+  background:#1d1c17;border-radius:10px;padding:10px 6px;
+  color:#e8e4da;font-size:11px;border:1px solid #ffffff0d;
+}
+.progress-banner{
+  background:linear-gradient(135deg,#242117,#1a1914);
+  border:1px solid #d5ad6340;border-radius:12px;
+  padding:12px;margin-bottom:10px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.progress-pct{
+  font-size:22px;font-weight:900;color:var(--gold);
+}
+.stat-mini{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:8px;margin:10px 0;text-align:center;
+}
+.stat-mini div{
+  background:#1d1c17;border-radius:10px;padding:8px 4px;
+  border:1px solid #ffffff0d;
+}
+.stat-mini strong{display:block;color:var(--white);font-size:13px}
+.stat-mini span{color:var(--muted);font-size:10px}
+.coach-note{
+  background:#d5ad6318;border:1px solid #d5ad6340;
+  border-radius:10px;padding:10px;margin-top:10px;
+  color:#e8e4da;line-height:1.7;font-size:11px;
+}
+.days-row{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:4px;text-align:center;margin-bottom:12px;
+}
+.day-pill{
+  padding:6px 2px;border-radius:8px;
+  background:#1d1c17;color:var(--muted);font-size:10px;
+}
+.day-pill.active{
+  background:var(--gold);color:#17140e;font-weight:900;
+}
+.workout-item{
+  background:#1d1c17;border:1px solid #ffffff10;
+  border-radius:12px;padding:12px;margin-top:8px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.workout-item strong{display:block;font-size:12px;color:var(--white)}
+.workout-item span{font-size:11px;color:var(--muted)}
+.workout-tag{
+  padding:4px 10px;border-radius:99px;
+  background:var(--gold);color:#17140e;
+  font-size:10px;font-weight:900;
+}
 
 .pricing-grid{
   display:grid;grid-template-columns:repeat(3,1fr);
@@ -198,9 +287,38 @@ footer{
   padding:28px 0;text-align:center;
   border-top:1px solid #ffffff15;
   color:var(--muted);font-size:13px;
-  line-height:1.9;
+  line-height:2;
 }
 footer a{color:var(--gold)}
+.legal-links{
+  margin-top:8px;display:flex;justify-content:center;
+  gap:16px;flex-wrap:wrap;
+}
+.legal-links button{
+  background:none;border:none;color:var(--gold);
+  font-family:inherit;font-size:13px;cursor:pointer;
+  text-decoration:underline;padding:0;
+}
+.modal-backdrop{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:#000000b8;backdrop-filter:blur(6px);
+  padding:20px;overflow-y:auto;
+}
+.modal-backdrop.open{display:grid;place-items:center}
+.modal-box{
+  width:min(680px,100%);background:#191916;
+  border:1px solid #d5ad6360;border-radius:14px;
+  padding:26px;position:relative;max-height:85vh;overflow-y:auto;
+}
+.modal-box h3{margin:0 0 12px;color:var(--gold);font-size:22px}
+.modal-box h4{margin:16px 0 6px;color:var(--white);font-size:15px}
+.modal-box p{margin:0 0 10px;color:#c5c0b7;font-size:14px;line-height:1.9}
+.modal-close{
+  position:sticky;top:0;float:left;
+  background:#2a2820;color:var(--gold);
+  border:1px solid #d5ad6350;border-radius:8px;
+  padding:6px 12px;cursor:pointer;font-family:inherit;font-weight:800;
+}
 .whatsapp{
   position:fixed;bottom:22px;left:22px;
   z-index:20;width:57px;height:57px;
@@ -215,7 +333,7 @@ footer a{color:var(--gold)}
   nav a{font-size:12px}
   .hero{min-height:600px;background-position:60% center}
   .hero-content{padding:75px 0}
-  .about-grid,.cards,.pricing-grid{grid-template-columns:1fr}
+  .about-grid,.cards,.pricing-grid,.phones-grid{grid-template-columns:1fr}
   .fitness-cards,.process-grid{grid-template-columns:1fr 1fr}
   .about-image{height:320px}
   section{padding:65px 0}
@@ -240,8 +358,8 @@ footer a{color:var(--gold)}
       <a href="#about">من أنا</a>
       <a href="#services">التدريب</a>
       <a href="#fitness">اللياقة وكرة القدم</a>
+      <a href="#tracking">نظام المتابعة</a>
       <a href="#packages">الباقات</a>
-      <a href="#process">كيف أعمل</a>
       <a href="#contact">تواصل</a>
     </nav>
   </div>
@@ -364,6 +482,102 @@ footer a{color:var(--gold)}
           <h3>الإعداد البدني للاعبي كرة القدم</h3>
           <p>تأهيل بدني متكامل يشمل التحمل الهوائي، الجاهزية للمباريات، والوقاية من الإصابات.</p>
         </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tracking" id="tracking">
+  <div class="container">
+    <div class="eyebrow">COACHING SYSTEM</div>
+    <h2 class="section-title">متابعة <span>شاملة</span> لخطتك</h2>
+    <p class="section-desc">
+      نظام متابعة واضح يجمع التغذية، التمارين، ومؤشرات التقدم الأسبوعية في مكان واحد.
+    </p>
+
+    <div class="phones-grid">
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-head">
+          <span>تفاصيل الوجبة</span>
+          <span>النظام الغذائي</span>
+        </div>
+        <div class="phone-body">
+          <div class="macro-row">
+            <div class="macro-box"><strong>480</strong><span>سعرة</span></div>
+            <div class="macro-box"><strong>42 جم</strong><span>بروتين</span></div>
+            <div class="macro-box"><strong>30 جم</strong><span>كارب</span></div>
+            <div class="macro-box"><strong>14 جم</strong><span>دهون</span></div>
+          </div>
+          <div style="color:var(--muted);font-weight:700;margin-top:8px">المكونات المقترحة</div>
+          <div class="ing-grid">
+            <div class="ing-item">لحم مشوي</div>
+            <div class="ing-item">خس وطماطم</div>
+            <div class="ing-item">خيار طازج</div>
+            <div class="ing-item">ذرة حلوة</div>
+            <div class="ing-item">ليمون</div>
+            <div class="ing-item">زيت زيتون</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-head">
+          <span>لوحة المتابعة</span>
+          <span>الأسبوع 3</span>
+        </div>
+        <div class="phone-body">
+          <div class="progress-banner">
+            <div>
+              <strong style="display:block;font-size:13px">التقدم نحو هدفك</strong>
+              <span style="color:var(--muted);font-size:11px">تتقدم بثبات نحو المستوى التالي</span>
+            </div>
+            <div class="progress-pct">85%</div>
+          </div>
+          <div class="stat-mini">
+            <div><strong>1,800</strong><span>سعرة حرق</span></div>
+            <div><strong>4</strong><span>تمارين</span></div>
+            <div><strong>3 لتر</strong><span>شرب الماء</span></div>
+          </div>
+          <div class="coach-note">
+            <strong style="color:var(--gold);display:block">ملاحظات المدرب:</strong>
+            تقدم ممتاز هذا الأسبوع في القوة والالتزام، نركز الأسبوع القادم على رفع شدة تمارين السرعة.
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-head">
+          <span>جدول التمارين</span>
+          <span>اليوم 3</span>
+        </div>
+        <div class="phone-body">
+          <div class="days-row">
+            <div class="day-pill">س</div>
+            <div class="day-pill">أ</div>
+            <div class="day-pill active">إ</div>
+            <div class="day-pill">ث</div>
+            <div class="day-pill">أ</div>
+            <div class="day-pill">خ</div>
+            <div class="day-pill">ج</div>
+          </div>
+          <div class="workout-item">
+            <div>
+              <strong>تمرين الصدر + القوة الأساسية</strong>
+              <span>45 دقيقة • مقاومة متدرجة</span>
+            </div>
+            <span class="workout-tag">ابدأ</span>
+          </div>
+          <div class="workout-item">
+            <div>
+              <strong>الرشاقة والانطلاقة السريعة</strong>
+              <span>25 دقيقة • إعداد بدني</span>
+            </div>
+            <span class="workout-tag">ابدأ</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -512,11 +726,50 @@ footer a{color:var(--gold)}
     FILTAR FITNESS © 2026 — جميع الحقوق محفوظة
     <br>Mohammed Abdelqader | Personal Fitness & Athletic Coach
     <br><a href="mailto:Filtarboy@gmail.com">Filtarboy@gmail.com</a>
+    <div class="legal-links">
+      <button type="button" onclick="openModal('privacyModal')">سياسة الخصوصية</button>
+      <button type="button" onclick="openModal('termsModal')">الشروط والأحكام</button>
+    </div>
   </div>
 </footer>
 
+<div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this)closeModal('privacyModal')">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeModal('privacyModal')">إغلاق ✕</button>
+    <h3>سياسة الخصوصية — FILTAR FITNESS</h3>
+    <h4>1. المعلومات التي نجمعها</h4>
+    <p>نجمع فقط البيانات التي تقدمها طوعاً عند التواصل عبر واتساب أو البريد الإلكتروني (مثل الاسم، العمر، الوزن، الأهداف الرياضية، أو القياسات البدنية) لغرض تصميم ومتابعة برنامجك التدريبي.</p>
+    <h4>2. استخدام البيانات وسريتها</h4>
+    <p>تُستخدم بياناتك حصرياً لإعداد الخطط التدريبية والغذائية ومتابعة تقدمك، ولا يتم بيعها أو مشاركتها مع أي طرف ثالث.</p>
+    <h4>3. الصور والتقارير</h4>
+    <p>أي صور أو تقارير تطور يشاركها المتدرب تبقى سرية تماماً ولا تُنشر إلا بموافقة خطية صريحة منه.</p>
+    <h4>4. التواصل</h4>
+    <p>للاستفسار حول بياناتك أو طلب حذفها، تواصل معنا عبر البريد: Filtarboy@gmail.com</p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="termsModal" onclick="if(event.target===this)closeModal('termsModal')">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeModal('termsModal')">إغلاق ✕</button>
+    <h3>الشروط والأحكام — FILTAR FITNESS</h3>
+    <h4>1. طبيعة الخدمة</h4>
+    <p>تقدم FILTAR FITNESS برامج تدريب رياضي، لياقة بدنية، وإعداد بدني وإرشادات غذائية عامة مخصصة لأهداف المتدرب، ولا تُعد بديلاً عن الاستشارة الطبية المتخصصة.</p>
+    <h4>2. المسؤولية الصحية</h4>
+    <p>يقر المتدرب بسلامته الصحية لممارسة التمارين الرياضية، ويلتزم بإبلاغ المدرب بأي إصابات أو حالات صحية قبل بدء البرنامج.</p>
+    <h4>3. الاشتراك والالتزام</h4>
+    <p>تبدأ مدة الباقة من تاريخ تفعيل البرنامج وتُفعّل بعد تأكيد الاشتراك. النتائج تعتمد على التزام المتدرب بالخطة التدريبية والغذائية.</p>
+    <h4>4. حقوق الملكية</h4>
+    <p>جميع البرامج والجداول المرسلة مخصصة للاستخدام الشخصي للمشترك فقط ولا يجوز إعادة نشرها أو توزيعها.</p>
+  </div>
+</div>
+
 <a class="whatsapp" href="https://wa.me/966548836046"
    target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">✆</a>
+
+<script>
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+</script>
 
 </body>
 </html>
