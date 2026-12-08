@@ -101,10 +101,15 @@ section{padding:90px 0}
   gap:55px;align-items:center;
 }
 .about-image{
-  width:100%;height:450px;
-  object-fit:cover;object-position:top;
-  border-radius:9px;filter:grayscale(15%);
+  width:100%;height:auto;max-height:600px;
+  object-fit:contain;
+  border-radius:28px;
+  border:2px solid var(--gold);
+  padding:6px;
+  background:var(--panel);
+  box-shadow:0 20px 45px #00000080;
 }
+
 .about-text p{color:#c5c0b7;line-height:2.2}
 .experience{
   color:var(--gold);font-size:18px;
@@ -335,7 +340,7 @@ footer a{color:var(--gold)}
   .hero-content{padding:75px 0}
   .about-grid,.cards,.pricing-grid,.phones-grid{grid-template-columns:1fr}
   .fitness-cards,.process-grid{grid-template-columns:1fr 1fr}
-  .about-image{height:380px}
+
   section{padding:65px 0}
 }
 @media(max-width:450px){
