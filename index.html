@@ -7,6 +7,8 @@
 <meta name="description" content="FILTAR FITNESS - تدريب كمال الأجسام واللياقة البدنية والإعداد البدني للاعبي كرة القدم. بناء العضلات، الرشاقة، السرعة، والقوة الانفجارية في الخرج، السعودية.">
 <title>FILTAR FITNESS | Mohammed Abdelqader</title>
 <link rel="icon" type="image/png" href="logo.png.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="logo.png.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -1177,6 +1179,10 @@ function sendAssessment(){
 }
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
+  if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+
 </script>
 
 </body>
