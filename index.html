@@ -15,10 +15,26 @@
 :root {
   --bg:#10100e;
   --panel:#191916;
+  --card:#22221d;
+  --phone:#11110e;
+  --phone-item:#1d1c17;
   --gold:#d5ad63;
   --gold-light:#f0d59d;
   --white:#f7f5ef;
   --muted:#aaa69c;
+  --border:#ffffff14;
+  --header-bg:#10100eef;
+}
+body.light{
+  --bg:#f6f3ec;
+  --panel:#ebe5d8;
+  --card:#ffffff;
+  --phone:#ffffff;
+  --phone-item:#f3efe6;
+  --white:#181510;
+  --muted:#5e574b;
+  --border:#00000018;
+  --header-bg:#f6f3ecef;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -27,33 +43,75 @@ body{
   background:var(--bg);
   color:var(--white);
   font-family:'Cairo',sans-serif;
+  transition:background .25s,color .25s;
 }
 a{text-decoration:none;color:inherit}
 .container{width:min(1160px,90%);margin:auto}
 .gold{color:var(--gold)}
 header{
-  position:sticky;top:0;z-index:10;
-  background:#10100eeF;
-  border-bottom:1px solid #ffffff12;
+  position:sticky;top:0;z-index:30;
+  background:var(--header-bg);
+  border-bottom:1px solid var(--border);
   backdrop-filter:blur(12px);
 }
 .nav{
-  min-height:78px;display:flex;
+  min-height:76px;display:flex;
   align-items:center;justify-content:space-between;
-  gap:20px;
+  gap:12px;position:relative;
 }
 .logo{
   display:flex;align-items:center;gap:10px;
-  font-size:22px;font-weight:900;letter-spacing:1px;
+  font-size:20px;font-weight:900;letter-spacing:1px;
 }
 .logo img{
-  height:60px;width:60px;object-fit:contain;
+  height:54px;width:54px;object-fit:contain;
   border-radius:6px;
 }
 .logo span{color:var(--gold)}
-nav{display:flex;align-items:center;gap:20px}
-nav a{font-size:13px;color:#d3cec4;transition:.2s}
-nav a:hover{color:var(--gold)}
+nav.desktop-nav{display:flex;align-items:center;gap:18px}
+nav.desktop-nav a{font-size:13px;color:var(--muted);transition:.2s}
+nav.desktop-nav a:hover{color:var(--gold)}
+
+.top-controls{
+  display:flex;align-items:center;gap:8px;
+}
+.icon-btn{
+  height:40px;min-width:40px;padding:0 12px;
+  border-radius:10px;
+  background:var(--panel);
+  border:1px solid #d5ad6355;
+  color:var(--white);
+  font-family:inherit;font-size:13px;font-weight:800;
+  cursor:pointer;display:grid;place-items:center;
+  transition:.2s;
+}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+.shortcuts-menu{
+  display:none;
+  position:absolute;top:82px;left:0;
+  width:min(300px,88vw);
+  background:var(--panel);
+  border:1px solid var(--gold);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:0 20px 50px #00000090;
+  z-index:40;
+}
+html[dir="ltr"] .shortcuts-menu{left:auto;right:0}
+.shortcuts-menu.open{display:flex;flex-direction:column;gap:6px}
+.shortcuts-menu a{
+  padding:11px 14px;border-radius:10px;
+  font-size:14px;font-weight:700;color:var(--white);
+  transition:.2s;
+}
+.shortcuts-menu a:hover{background:#d5ad6322;color:var(--gold)}
+.shortcuts-menu a.menu-highlight{
+  margin-top:6px;text-align:center;
+  border:1px solid var(--gold);
+  background:#d5ad6320;color:var(--gold);font-weight:900;
+}
+
 .btn{
   display:inline-block;padding:13px 25px;
   border-radius:5px;background:var(--gold);
@@ -65,9 +123,16 @@ nav a:hover{color:var(--gold)}
 .btn-outline{background:transparent;color:var(--gold)}
 .btn-outline:hover{color:#17140e}
 .hero{
-  min-height:680px;display:flex;align-items:center;
+  min-height:660px;display:flex;align-items:center;
   background:
-  linear-gradient(90deg,#10100ef5 5%,#10100edb 48%,#10100e25 100%),
+  linear-gradient(90deg,#10100ef5 5%,#10100edb 48%,#10100e45 100%),
+  url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1800&q=85")
+  center/cover;
+  color:#f7f5ef;
+}
+body.light .hero{
+  background:
+  linear-gradient(90deg,#10100ee8 5%,#10100ec8 52%,#10100e40 100%),
   url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1800&q=85")
   center/cover;
 }
@@ -77,13 +142,13 @@ nav a:hover{color:var(--gold)}
   font-weight:800;letter-spacing:2px;
 }
 h1{
-  font-size:clamp(43px,7vw,82px);
+  font-size:clamp(42px,7vw,78px);
   line-height:1.25;margin:20px 0;
   font-weight:900;
 }
 h1 span{color:var(--gold)}
 .hero p{
-  max-width:560px;color:#d0cbc1;
+  max-width:560px;color:#d8d3c9;
   line-height:2.1;font-size:17px;
 }
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
@@ -105,7 +170,7 @@ section{padding:90px 0}
   border:2px solid var(--gold);
   padding:6px;
   background:var(--panel);
-  box-shadow:0 20px 45px #00000080;
+  box-shadow:0 20px 45px #00000060;
 }
 .about-image{
   display:block;
@@ -114,7 +179,7 @@ section{padding:90px 0}
   border-radius:22px;
   filter:grayscale(100%) contrast(1.08);
 }
-.about-text p{color:#c5c0b7;line-height:2.2}
+.about-text p{color:var(--muted);line-height:2.2}
 .experience{
   color:var(--gold);font-size:18px;
   font-weight:800;margin-top:25px;
@@ -129,15 +194,12 @@ section{padding:90px 0}
   gap:18px;margin-top:25px;
 }
 .card{
-  padding:30px;background:#22221d;
-  border:1px solid #ffffff12;border-radius:8px;
+  padding:30px;background:var(--card);
+  border:1px solid var(--border);border-radius:8px;
   transition:.25s;
 }
 .card:hover{border-color:var(--gold);transform:translateY(-5px)}
-.card-highlight{
-  border-color:#d5ad6345;
-  background:linear-gradient(180deg,#26241c 0%,#22221d 100%);
-}
+.card-highlight{border-color:#d5ad6360}
 .number{color:var(--gold);font-size:30px;font-weight:900}
 .card h3{margin:12px 0}
 .card p{color:var(--muted);line-height:2;font-size:14px}
@@ -147,20 +209,20 @@ section{padding:90px 0}
   gap:24px;margin-top:40px;
 }
 .phone-frame{
-  background:#11110e;
-  border:3px solid #2f2c24;
+  background:var(--phone);
+  border:2px solid var(--gold);
   border-radius:30px;
   padding:16px;
-  box-shadow:0 20px 45px #00000080;
+  box-shadow:0 20px 45px #00000060;
 }
 .phone-notch{
   width:72px;height:6px;
-  background:#2f2c24;border-radius:99px;
+  background:#d5ad6370;border-radius:99px;
   margin:0 auto 14px;
 }
 .phone-head{
   display:flex;justify-content:space-between;align-items:center;
-  padding-bottom:10px;border-bottom:1px solid #ffffff12;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
   font-size:13px;font-weight:800;color:var(--gold);
 }
 .phone-body{padding-top:14px;font-size:12px}
@@ -169,9 +231,10 @@ section{padding:90px 0}
   gap:6px;margin:12px 0;text-align:center;
 }
 .macro-box{
-  background:#1d1c17;border:1px solid #ffffff10;
+  background:var(--phone-item);border:1px solid var(--border);
   border-radius:10px;padding:8px 4px;
 }
+.macro-ico{font-size:16px;display:block;margin-bottom:2px}
 .macro-box strong{display:block;color:var(--gold);font-size:13px}
 .macro-box span{color:var(--muted);font-size:11px}
 .ing-grid{
@@ -179,32 +242,30 @@ section{padding:90px 0}
   gap:8px;margin-top:10px;text-align:center;
 }
 .ing-item{
-  background:#1d1c17;border-radius:10px;padding:10px 6px;
-  color:#e8e4da;font-size:11px;border:1px solid #ffffff0d;
+  background:var(--phone-item);border-radius:10px;padding:10px 6px;
+  color:var(--white);font-size:11px;border:1px solid var(--border);
 }
 .progress-banner{
-  background:linear-gradient(135deg,#242117,#1a1914);
-  border:1px solid #d5ad6340;border-radius:12px;
+  background:var(--phone-item);
+  border:1px solid #d5ad6350;border-radius:12px;
   padding:12px;margin-bottom:10px;
   display:flex;justify-content:space-between;align-items:center;
 }
-.progress-pct{
-  font-size:22px;font-weight:900;color:var(--gold);
-}
+.progress-pct{font-size:22px;font-weight:900;color:var(--gold)}
 .stat-mini{
   display:grid;grid-template-columns:repeat(3,1fr);
   gap:8px;margin:10px 0;text-align:center;
 }
 .stat-mini div{
-  background:#1d1c17;border-radius:10px;padding:8px 4px;
-  border:1px solid #ffffff0d;
+  background:var(--phone-item);border-radius:10px;padding:8px 4px;
+  border:1px solid var(--border);
 }
 .stat-mini strong{display:block;color:var(--white);font-size:13px}
 .stat-mini span{color:var(--muted);font-size:10px}
 .coach-note{
-  background:#d5ad6318;border:1px solid #d5ad6340;
+  background:#d5ad6318;border:1px solid #d5ad6350;
   border-radius:10px;padding:10px;margin-top:10px;
-  color:#e8e4da;line-height:1.7;font-size:11px;
+  color:var(--white);line-height:1.7;font-size:11px;
 }
 .days-row{
   display:grid;grid-template-columns:repeat(7,1fr);
@@ -212,22 +273,22 @@ section{padding:90px 0}
 }
 .day-pill{
   padding:6px 2px;border-radius:8px;
-  background:#1d1c17;color:var(--muted);font-size:10px;
+  background:var(--phone-item);color:var(--muted);font-size:10px;
 }
 .day-pill.active{
   background:var(--gold);color:#17140e;font-weight:900;
 }
 .workout-item{
-  background:#1d1c17;border:1px solid #ffffff10;
+  background:var(--phone-item);border:1px solid var(--border);
   border-radius:12px;padding:12px;margin-top:8px;
-  display:flex;justify-content:space-between;align-items:center;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
 }
 .workout-item strong{display:block;font-size:12px;color:var(--white)}
 .workout-item span{font-size:11px;color:var(--muted)}
 .workout-tag{
-  padding:4px 10px;border-radius:99px;
+  padding:5px 11px;border-radius:99px;
   background:var(--gold);color:#17140e;
-  font-size:10px;font-weight:900;
+  font-size:10px;font-weight:900;white-space:nowrap;
 }
 
 .pricing-grid{
@@ -236,8 +297,8 @@ section{padding:90px 0}
 }
 .price-card{
   display:flex;flex-direction:column;justify-content:space-between;
-  padding:28px;background:#191916;
-  border:1px solid #d5ad6350;border-radius:14px;
+  padding:28px;background:var(--panel);
+  border:1px solid #d5ad6360;border-radius:14px;
   transition:.25s;
 }
 .price-card:hover{border-color:var(--gold);transform:translateY(-5px)}
@@ -254,9 +315,7 @@ section{padding:90px 0}
 .price-old-row{
   display:flex;align-items:center;gap:10px;margin:8px 0 14px;
 }
-.price-old{
-  color:var(--muted);text-decoration:line-through;font-size:15px;
-}
+.price-old{color:var(--muted);text-decoration:line-through;font-size:15px}
 .discount-pill{
   padding:3px 10px;border-radius:999px;
   background:#b91c1c;color:#fff;
@@ -274,29 +333,28 @@ section{padding:90px 0}
 }
 .step{
   border-top:2px solid var(--gold);
-  padding:22px 15px;background:#ffffff06;
+  padding:22px 15px;background:var(--card);
+  border-radius:6px;
 }
 .step strong{color:var(--gold);font-size:26px}
 .step p{color:var(--muted);font-size:14px;line-height:1.9}
 .faq-list{max-width:800px;margin-top:30px}
-details{
-  padding:20px 0;border-bottom:1px solid #ffffff20;
-}
+details{padding:20px 0;border-bottom:1px solid var(--border)}
 summary{cursor:pointer;font-weight:800;color:var(--gold)}
 details p{color:var(--muted);line-height:2}
 .contact{
   text-align:center;
-  background:linear-gradient(#10100eeF,#10100eeF),
+  background:linear-gradient(#10100ee8,#10100ee8),
   url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85") center/cover;
+  color:#f7f5ef;
 }
-.contact p{color:#c5c0b7;line-height:2}
-.contact .section-desc{margin:15px auto}
+.contact p{color:#d0cbc1;line-height:2}
+.contact .section-desc{margin:15px auto;color:#c5c0b7}
 .contact .actions{justify-content:center}
 footer{
   padding:28px 0;text-align:center;
-  border-top:1px solid #ffffff15;
-  color:var(--muted);font-size:13px;
-  line-height:2;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:13px;line-height:2;
 }
 footer a{color:var(--gold)}
 .legal-links{
@@ -315,17 +373,17 @@ footer a{color:var(--gold)}
 }
 .modal-backdrop.open{display:grid;place-items:center}
 .modal-box{
-  width:min(680px,100%);background:#191916;
-  border:1px solid #d5ad6360;border-radius:14px;
+  width:min(680px,100%);background:var(--panel);
+  border:1px solid var(--gold);border-radius:14px;
   padding:26px;position:relative;max-height:85vh;overflow-y:auto;
 }
 .modal-box h3{margin:0 0 12px;color:var(--gold);font-size:22px}
 .modal-box h4{margin:16px 0 6px;color:var(--white);font-size:15px}
-.modal-box p{margin:0 0 10px;color:#c5c0b7;font-size:14px;line-height:1.9}
+.modal-box p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.9}
 .modal-close{
   position:sticky;top:0;float:left;
-  background:#2a2820;color:var(--gold);
-  border:1px solid #d5ad6350;border-radius:8px;
+  background:var(--card);color:var(--gold);
+  border:1px solid var(--gold);border-radius:8px;
   padding:6px 12px;cursor:pointer;font-family:inherit;font-weight:800;
 }
 .whatsapp{
@@ -336,21 +394,22 @@ footer a{color:var(--gold)}
   color:white;font-size:25px;
   box-shadow:0 5px 25px #0008;
 }
+@media(max-width:900px){
+  nav.desktop-nav{display:none}
+}
 @media(max-width:800px){
-  .nav{flex-direction:column;padding:16px 0}
-  nav{gap:12px;flex-wrap:wrap;justify-content:center}
-  nav a{font-size:12px}
   .hero{min-height:600px;background-position:60% center}
   .hero-content{padding:75px 0}
   .about-grid,.cards,.pricing-grid,.phones-grid{grid-template-columns:1fr}
   .fitness-cards,.process-grid{grid-template-columns:1fr 1fr}
-
   section{padding:65px 0}
 }
 @media(max-width:450px){
   .fitness-cards,.process-grid{grid-template-columns:1fr}
   .section-title{font-size:29px}
   .hero p{font-size:15px}
+  .logo{font-size:17px}
+  .logo img{height:44px;width:44px}
 }
 </style>
 </head>
@@ -360,17 +419,35 @@ footer a{color:var(--gold)}
 <header>
   <div class="container nav">
     <a class="logo" href="#home">
-      <img src="logo.png.png" alt="شعار FILTAR FITNESS" onerror="this.style.display='none'">
+      <img src="logo.png.png" alt="FILTAR FITNESS Logo" onerror="this.style.display='none'">
       <div>FILTAR<span> FITNESS</span></div>
     </a>
-    <nav>
-      <a href="#about">من أنا</a>
-      <a href="#services">التدريب</a>
-      <a href="#fitness">اللياقة وكرة القدم</a>
-      <a href="#tracking">نظام المتابعة</a>
-      <a href="#packages">الباقات</a>
-      <a href="#contact">تواصل</a>
+
+    <nav class="desktop-nav">
+      <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
+      <a href="#services" data-ar="التدريب" data-en="Programs">التدريب</a>
+      <a href="#fitness" data-ar="اللياقة وكرة القدم" data-en="Football & Fitness">اللياقة وكرة القدم</a>
+      <a href="#tracking" data-ar="نظام المتابعة" data-en="Tracking">نظام المتابعة</a>
+      <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
+      <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
     </nav>
+
+    <div class="top-controls">
+      <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع">☀️</button>
+      <button type="button" class="icon-btn" id="langBtn" onclick="toggleLang()">EN</button>
+      <button type="button" class="icon-btn" id="menuBtn" onclick="toggleMenu()" aria-label="القائمة">☰</button>
+    </div>
+
+    <div class="shortcuts-menu" id="shortcutsMenu">
+      <a href="#about" onclick="closeMenu()" data-ar="من أنا" data-en="About Coach">من أنا</a>
+      <a href="#services" onclick="closeMenu()" data-ar="خدمات التدريب" data-en="Training Programs">خدمات التدريب</a>
+      <a href="#fitness" onclick="closeMenu()" data-ar="اللياقة وكرة القدم" data-en="Agility & Football">اللياقة وكرة القدم</a>
+      <a href="#tracking" onclick="closeMenu()" data-ar="نظام المتابعة" data-en="Tracking System">نظام المتابعة</a>
+      <a href="#process" onclick="closeMenu()" data-ar="كيف تبدأ رحلتك؟" data-en="How It Works">كيف تبدأ رحلتك؟</a>
+      <a href="#faq" onclick="closeMenu()" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
+      <a href="#contact" onclick="closeMenu()" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a>
+      <a href="#packages" onclick="closeMenu()" class="menu-highlight" data-ar="الباقات والاشتراك" data-en="Packages">الباقات والاشتراك</a>
+    </div>
   </div>
 </header>
 
@@ -379,17 +456,17 @@ footer a{color:var(--gold)}
   <div class="container">
     <div class="hero-content">
       <div class="eyebrow">PERSONAL FITNESS & ATHLETIC COACHING</div>
-      <h1>اصنع قوتك.<br><span>وابنِ نسختك الأفضل.</span></h1>
-      <p>
+      <h1 data-ar-html="اصنع قوتك.<br><span>وابنِ نسختك الأفضل.</span>" data-en-html="Build Your Strength.<br><span>Become Your Best Version.</span>">اصنع قوتك.<br><span>وابنِ نسختك الأفضل.</span></h1>
+      <p data-ar="التدريب ليس مجرد أوزان وتكرارات. إنه علم وانضباط واستمرارية. خطتك تبدأ من هدفك، وتتطور مع كل خطوة." data-en="Training is not just weights and reps. It is science, discipline, and consistency. Your plan starts with your goal and evolves with every step.">
         التدريب ليس مجرد أوزان وتكرارات.
         إنه علم وانضباط واستمرارية.
         خطتك تبدأ من هدفك، وتتطور مع كل خطوة.
       </p>
       <div class="actions">
-        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8">
+        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8" data-ar="ابدأ رحلتك الآن" data-en="Start Your Journey">
           ابدأ رحلتك الآن
         </a>
-        <a class="btn btn-outline" href="#packages">عرض الباقات</a>
+        <a class="btn btn-outline" href="#packages" data-ar="عرض الباقات" data-en="View Packages">عرض الباقات</a>
       </div>
     </div>
   </div>
@@ -399,99 +476,99 @@ footer a{color:var(--gold)}
   <div class="container about-grid">
     <div>
       <div class="eyebrow">ABOUT THE COACH</div>
-      <h2 class="section-title">من هو <span>المدرب؟</span></h2>
-      <p class="section-desc">
+      <h2 class="section-title" data-ar-html="من هو <span>المدرب؟</span>" data-en-html="About <span>The Coach</span>">من هو <span>المدرب؟</span></h2>
+      <p class="section-desc" data-ar="محمد عبدالقادر، مدرب كمال أجسام ولياقة بدنية وإعداد بدني، بخبرة خمس سنوات في المجال الرياضي." data-en="Mohammed Abdelqader, Bodybuilding, Fitness & Athletic Conditioning Coach with 5 years of professional experience.">
         محمد عبدالقادر، مدرب كمال أجسام ولياقة بدنية وإعداد بدني،
         بخبرة خمس سنوات في المجال الرياضي.
       </p>
       <div class="about-text">
-        <p>
+        <p data-ar="أؤمن بأن كل جسم لديه إمكانيات يمكن تطويرها من خلال التدريب الصحيح والالتزام والمتابعة." data-en="I believe every body has potential that can be unlocked through smart training, commitment, and consistent tracking.">
           أؤمن بأن كل جسم لديه إمكانيات يمكن تطويرها
           من خلال التدريب الصحيح والالتزام والمتابعة.
         </p>
-        <p>
+        <p data-ar="أركز على التدريب بالمقاومة، بناء العضلات، خسارة الدهون، وتطوير الأداء البدني والمهارات الحركية للرياضيين ولاعبي كرة القدم، وفق أهداف ومستوى كل متدرب." data-en="I focus on resistance training, muscle building, fat loss, and athletic conditioning for athletes and football players tailored to every goal.">
           أركز على التدريب بالمقاومة، بناء العضلات، خسارة الدهون،
           وتطوير الأداء البدني والمهارات الحركية للرياضيين ولاعبي كرة القدم،
           وفق أهداف ومستوى كل متدرب.
         </p>
       </div>
-      <div class="experience">5 سنوات من الخبرة المهنية</div>
+      <div class="experience" data-ar="5 سنوات من الخبرة المهنية" data-en="5 Years of Professional Experience">5 سنوات من الخبرة المهنية</div>
     </div>
-        <div class="about-frame">
-    <img class="about-image"
-                  src="https://raw.githubusercontent.com/filtarboy-sudo/ghost-fitness/refs/heads/main/%E2%80%AAcoach.jpg"
-      alt="المدرب محمد عبدالقادر">
-              </div>
+    <div class="about-frame">
+      <img class="about-image"
+        src="https://raw.githubusercontent.com/filtarboy-sudo/ghost-fitness/refs/heads/main/%E2%80%AAcoach.jpg"
+        alt="المدرب محمد عبدالقادر">
+    </div>
   </div>
 </section>
 
 <section class="services" id="services">
   <div class="container">
     <div class="eyebrow">TRAINING PROGRAMS</div>
-    <h2 class="section-title">خدمات <span>التدريب</span></h2>
-    <p class="section-desc">
+    <h2 class="section-title" data-ar-html="خدمات <span>التدريب</span>" data-en-html="Training <span>Programs</span>">خدمات <span>التدريب</span></h2>
+    <p class="section-desc" data-ar="اختر هدفك، وابدأ بخطة تدريب مناسبة لاحتياجاتك." data-en="Choose your goal and start with a tailored training plan.">
       اختر هدفك، وابدأ بخطة تدريب مناسبة لاحتياجاتك.
     </p>
 
     <div class="cards">
       <article class="card">
         <div class="number">01</div>
-        <h3>بناء العضلات</h3>
-        <p>برامج مقاومة منظمة لتطوير الكتلة العضلية والقوة وتحسين الأداء.</p>
+        <h3 data-ar="بناء العضلات" data-en="Muscle Building">بناء العضلات</h3>
+        <p data-ar="برامج مقاومة منظمة لتطوير الكتلة العضلية والقوة وتحسين الأداء." data-en="Structured resistance programs to build muscle mass, strength, and performance.">برامج مقاومة منظمة لتطوير الكتلة العضلية والقوة وتحسين الأداء.</p>
       </article>
       <article class="card">
         <div class="number">02</div>
-        <h3>خسارة الدهون</h3>
-        <p>تدريب منظم لدعم خفض الدهون مع الاهتمام بالحفاظ على الكتلة العضلية.</p>
+        <h3 data-ar="خسارة الدهون" data-en="Fat Loss">خسارة الدهون</h3>
+        <p data-ar="تدريب منظم لدعم خفض الدهون مع الاهتمام بالحفاظ على الكتلة العضلية." data-en="Focused training to reduce body fat while preserving lean muscle.">تدريب منظم لدعم خفض الدهون مع الاهتمام بالحفاظ على الكتلة العضلية.</p>
       </article>
       <article class="card">
         <div class="number">03</div>
-        <h3>إعادة تشكيل الجسم</h3>
-        <p>تنظيم التدريب لتحقيق توازن بين تطوير العضلات وتحسين نسبة الدهون.</p>
+        <h3 data-ar="إعادة تشكيل الجسم" data-en="Body Recomposition">إعادة تشكيل الجسم</h3>
+        <p data-ar="تنظيم التدريب لتحقيق توازن بين تطوير العضلات وتحسين نسبة الدهون." data-en="Balanced programming to build muscle while improving body composition.">تنظيم التدريب لتحقيق توازن بين تطوير العضلات وتحسين نسبة الدهون.</p>
       </article>
       <article class="card">
         <div class="number">04</div>
-        <h3>تطوير القوة</h3>
-        <p>تحسين القوة والتحكم في الأداء من خلال التدرج التدريبي.</p>
+        <h3 data-ar="تطوير القوة" data-en="Strength Development">تطوير القوة</h3>
+        <p data-ar="تحسين القوة والتحكم في الأداء من خلال التدرج التدريبي." data-en="Improve maximal strength and movement control through progressive overload.">تحسين القوة والتحكم في الأداء من خلال التدرج التدريبي.</p>
       </article>
       <article class="card">
         <div class="number">05</div>
-        <h3>التحمل واللياقة العامة</h3>
-        <p>رفع كفاءة الجهاز الدوري التنفسي وتحسين القدرة البدنية اليومية.</p>
+        <h3 data-ar="التحمل واللياقة العامة" data-en="General Endurance">التحمل واللياقة العامة</h3>
+        <p data-ar="رفع كفاءة الجهاز الدوري التنفسي وتحسين القدرة البدنية اليومية." data-en="Boost cardiovascular fitness and everyday physical stamina.">رفع كفاءة الجهاز الدوري التنفسي وتحسين القدرة البدنية اليومية.</p>
       </article>
       <article class="card">
         <div class="number">06</div>
-        <h3>متابعة التقدم</h3>
-        <p>متابعة الأداء والقياسات وتطور النتائج وتعديل الخطة عند الحاجة.</p>
+        <h3 data-ar="متابعة التقدم" data-en="Progress Tracking">متابعة التقدم</h3>
+        <p data-ar="متابعة الأداء والقياسات وتطور النتائج وتعديل الخطة عند الحاجة." data-en="Ongoing performance check-ins, measurements, and plan adjustments.">متابعة الأداء والقياسات وتطور النتائج وتعديل الخطة عند الحاجة.</p>
       </article>
     </div>
 
     <div id="fitness">
-      <h3 class="subsection-title">تطوير اللياقة <span>والأداء الرياضي</span></h3>
-      <p class="section-desc">
+      <h3 class="subsection-title" data-ar-html="تطوير اللياقة <span>والأداء الرياضي</span>" data-en-html="Athletic & <span>Football Conditioning</span>">تطوير اللياقة <span>والأداء الرياضي</span></h3>
+      <p class="section-desc" data-ar="برامج متخصصة لرفع الجاهزية البدنية داخل الملعب وتطوير عناصر الأداء الحركي." data-en="Specialized programs to elevate on-pitch readiness and athletic movement.">
         برامج متخصصة لرفع الجاهزية البدنية داخل الملعب وتطوير عناصر الأداء الحركي.
       </p>
 
       <div class="fitness-cards">
         <article class="card card-highlight">
           <div class="number">01</div>
-          <h3>الرشاقة</h3>
-          <p>تطوير سرعة تغيير الاتجاه، التوازن الحركي، وسرعة الاستجابة تحت الضغط.</p>
+          <h3 data-ar="الرشاقة" data-en="Agility">الرشاقة</h3>
+          <p data-ar="تطوير سرعة تغيير الاتجاه، التوازن الحركي، وسرعة الاستجابة تحت الضغط." data-en="Sharpen change of direction, balance, and reaction speed under pressure.">تطوير سرعة تغيير الاتجاه، التوازن الحركي، وسرعة الاستجابة تحت الضغط.</p>
         </article>
         <article class="card card-highlight">
           <div class="number">02</div>
-          <h3>السرعة</h3>
-          <p>تحسين الانطلاقة الأولى، التسارع، والسرعة القصوى في المسافات القصيرة.</p>
+          <h3 data-ar="السرعة" data-en="Speed">السرعة</h3>
+          <p data-ar="تحسين الانطلاقة الأولى، التسارع، والسرعة القصوى في المسافات القصيرة." data-en="Improve first-step burst, acceleration, and sprint mechanics.">تحسين الانطلاقة الأولى، التسارع، والسرعة القصوى في المسافات القصيرة.</p>
         </article>
         <article class="card card-highlight">
           <div class="number">03</div>
-          <h3>القوة الانفجارية</h3>
-          <p>تمارين البليومترك والقدرة العضلية لإنتاج أقصى قوة في أقل زمن ممكن.</p>
+          <h3 data-ar="القوة الانفجارية" data-en="Explosive Power">القوة الانفجارية</h3>
+          <p data-ar="تمارين البليومترك والقدرة العضلية لإنتاج أقصى قوة في أقل زمن ممكن." data-en="Plyometrics and power drills to generate maximum force rapidly.">تمارين البليومترك والقدرة العضلية لإنتاج أقصى قوة في أقل زمن ممكن.</p>
         </article>
         <article class="card card-highlight">
           <div class="number">04</div>
-          <h3>الإعداد البدني للاعبي كرة القدم</h3>
-          <p>تأهيل بدني متكامل يشمل التحمل الهوائي، الجاهزية للمباريات، والوقاية من الإصابات.</p>
+          <h3 data-ar="الإعداد البدني للاعبي كرة القدم" data-en="Football Physical Prep">الإعداد البدني للاعبي كرة القدم</h3>
+          <p data-ar="تأهيل بدني متكامل يشمل التحمل الهوائي، الجاهزية للمباريات، والوقاية من الإصابات." data-en="Complete football conditioning for match stamina and injury prevention.">تأهيل بدني متكامل يشمل التحمل الهوائي، الجاهزية للمباريات، والوقاية من الإصابات.</p>
         </article>
       </div>
     </div>
@@ -501,8 +578,8 @@ footer a{color:var(--gold)}
 <section class="tracking" id="tracking">
   <div class="container">
     <div class="eyebrow">COACHING SYSTEM</div>
-    <h2 class="section-title">متابعة <span>شاملة</span> لخطتك</h2>
-    <p class="section-desc">
+    <h2 class="section-title" data-ar-html="متابعة <span>شاملة</span> لخطتك" data-en-html="Complete <span>Plan Tracking</span>">متابعة <span>شاملة</span> لخطتك</h2>
+    <p class="section-desc" data-ar="نظام متابعة واضح يجمع التغذية، التمارين، ومؤشرات التقدم الأسبوعية في مكان واحد." data-en="A clear tracking system combining nutrition, workouts, and weekly progress in one place.">
       نظام متابعة واضح يجمع التغذية، التمارين، ومؤشرات التقدم الأسبوعية في مكان واحد.
     </p>
 
@@ -510,24 +587,24 @@ footer a{color:var(--gold)}
       <div class="phone-frame">
         <div class="phone-notch"></div>
         <div class="phone-head">
-          <span>تفاصيل الوجبة</span>
-          <span>النظام الغذائي</span>
+          <span data-ar="🍽️ تفاصيل الوجبة" data-en="🍽️ Meal Details">🍽️ تفاصيل الوجبة</span>
+          <span data-ar="النظام الغذائي" data-en="Nutrition">النظام الغذائي</span>
         </div>
         <div class="phone-body">
           <div class="macro-row">
-            <div class="macro-box"><strong>480</strong><span>سعرة</span></div>
-            <div class="macro-box"><strong>42 جم</strong><span>بروتين</span></div>
-            <div class="macro-box"><strong>30 جم</strong><span>كارب</span></div>
-            <div class="macro-box"><strong>14 جم</strong><span>دهون</span></div>
+            <div class="macro-box"><span class="macro-ico">🔥</span><strong>480</strong><span data-ar="سعرة" data-en="Kcal">سعرة</span></div>
+            <div class="macro-box"><span class="macro-ico">🥩</span><strong>42g</strong><span data-ar="بروتين" data-en="Protein">بروتين</span></div>
+            <div class="macro-box"><span class="macro-ico">🍚</span><strong>30g</strong><span data-ar="كارب" data-en="Carbs">كارب</span></div>
+            <div class="macro-box"><span class="macro-ico">🥑</span><strong>14g</strong><span data-ar="دهون" data-en="Fats">دهون</span></div>
           </div>
-          <div style="color:var(--muted);font-weight:700;margin-top:8px">المكونات المقترحة</div>
+          <div style="color:var(--muted);font-weight:700;margin-top:8px" data-ar="المكونات المقترحة" data-en="Ingredients">المكونات المقترحة</div>
           <div class="ing-grid">
-            <div class="ing-item">لحم مشوي</div>
-            <div class="ing-item">خس وطماطم</div>
-            <div class="ing-item">خيار طازج</div>
-            <div class="ing-item">ذرة حلوة</div>
-            <div class="ing-item">ليمون</div>
-            <div class="ing-item">زيت زيتون</div>
+            <div class="ing-item" data-ar="🥩 لحم مشوي" data-en="🥩 Steak">🥩 لحم مشوي</div>
+            <div class="ing-item" data-ar="🥗 خس وطماطم" data-en="🥗 Salad">🥗 خس وطماطم</div>
+            <div class="ing-item" data-ar="🥒 خيار طازج" data-en="🥒 Cucumber">🥒 خيار طازج</div>
+            <div class="ing-item" data-ar="🌽 ذرة حلوة" data-en="🌽 Corn">🌽 ذرة حلوة</div>
+            <div class="ing-item" data-ar="🍋 ليمون" data-en="🍋 Lemon">🍋 ليمون</div>
+            <div class="ing-item" data-ar="🫒 زيت زيتون" data-en="🫒 Olive Oil">🫒 زيت زيتون</div>
           </div>
         </div>
       </div>
@@ -535,25 +612,25 @@ footer a{color:var(--gold)}
       <div class="phone-frame">
         <div class="phone-notch"></div>
         <div class="phone-head">
-          <span>لوحة المتابعة</span>
-          <span>الأسبوع 3</span>
+          <span data-ar="📊 لوحة المتابعة" data-en="📊 Progress">📊 لوحة المتابعة</span>
+          <span data-ar="الأسبوع 3" data-en="Week 3">الأسبوع 3</span>
         </div>
         <div class="phone-body">
           <div class="progress-banner">
             <div>
-              <strong style="display:block;font-size:13px">التقدم نحو هدفك</strong>
-              <span style="color:var(--muted);font-size:11px">تتقدم بثبات نحو المستوى التالي</span>
+              <strong style="display:block;font-size:13px" data-ar="التقدم نحو هدفك" data-en="Goal Progress">التقدم نحو هدفك</strong>
+              <span style="color:var(--muted);font-size:11px" data-ar="تتقدم بثبات نحو المستوى التالي" data-en="Steady progress toward your goal">تتقدم بثبات نحو المستوى التالي</span>
             </div>
             <div class="progress-pct">85%</div>
           </div>
           <div class="stat-mini">
-            <div><strong>1,800</strong><span>سعرة حرق</span></div>
-            <div><strong>4</strong><span>تمارين</span></div>
-            <div><strong>3 لتر</strong><span>شرب الماء</span></div>
+            <div><span class="macro-ico">🔥</span><strong>1,800</strong><span data-ar="سعرة حرق" data-en="Burned">سعرة حرق</span></div>
+            <div><span class="macro-ico">💪</span><strong>4</strong><span data-ar="تمارين" data-en="Workouts">تمارين</span></div>
+            <div><span class="macro-ico">💧</span><strong>3L</strong><span data-ar="شرب الماء" data-en="Water">شرب الماء</span></div>
           </div>
           <div class="coach-note">
-            <strong style="color:var(--gold);display:block">ملاحظات المدرب:</strong>
-            تقدم ممتاز هذا الأسبوع في القوة والالتزام، نركز الأسبوع القادم على رفع شدة تمارين السرعة.
+            <strong style="color:var(--gold);display:block" data-ar="📝 ملاحظات المدرب:" data-en="📝 Coach Notes:">📝 ملاحظات المدرب:</strong>
+            <span data-ar="تقدم ممتاز هذا الأسبوع في القوة والالتزام، نركز الأسبوع القادم على رفع شدة تمارين السرعة." data-en="Great progress this week in strength and consistency. Next week we increase sprint intensity.">تقدم ممتاز هذا الأسبوع في القوة والالتزام، نركز الأسبوع القادم على رفع شدة تمارين السرعة.</span>
           </div>
         </div>
       </div>
@@ -561,8 +638,8 @@ footer a{color:var(--gold)}
       <div class="phone-frame">
         <div class="phone-notch"></div>
         <div class="phone-head">
-          <span>جدول التمارين</span>
-          <span>اليوم 3</span>
+          <span data-ar="🏋️ جدول التمارين" data-en="🏋️ Workouts">🏋️ جدول التمارين</span>
+          <span data-ar="اليوم 3" data-en="Day 3">اليوم 3</span>
         </div>
         <div class="phone-body">
           <div class="days-row">
@@ -576,17 +653,17 @@ footer a{color:var(--gold)}
           </div>
           <div class="workout-item">
             <div>
-              <strong>تمرين الصدر + القوة الأساسية</strong>
-              <span>45 دقيقة • مقاومة متدرجة</span>
+              <strong data-ar="🏋️ تمرين الصدر + القوة" data-en="🏋️ Chest + Strength">🏋️ تمرين الصدر + القوة</strong>
+              <span data-ar="⏱️ 45 دقيقة • مقاومة متدرجة" data-en="⏱️ 45 min • Progressive">⏱️ 45 دقيقة • مقاومة متدرجة</span>
             </div>
-            <span class="workout-tag">ابدأ</span>
+            <span class="workout-tag" data-ar="ابدأ" data-en="Start">ابدأ</span>
           </div>
           <div class="workout-item">
             <div>
-              <strong>الرشاقة والانطلاقة السريعة</strong>
-              <span>25 دقيقة • إعداد بدني</span>
+              <strong data-ar="⚡ الرشاقة والسرعة" data-en="⚡ Agility & Speed">⚡ الرشاقة والسرعة</strong>
+              <span data-ar="⏱️ 25 دقيقة • إعداد بدني" data-en="⏱️ 25 min • Conditioning">⏱️ 25 دقيقة • إعداد بدني</span>
             </div>
-            <span class="workout-tag">ابدأ</span>
+            <span class="workout-tag" data-ar="ابدأ" data-en="Start">ابدأ</span>
           </div>
         </div>
       </div>
@@ -597,62 +674,62 @@ footer a{color:var(--gold)}
 <section id="packages">
   <div class="container">
     <div class="eyebrow">MEMBERSHIP PACKAGES</div>
-    <h2 class="section-title">باقات <span>الاشتراك</span></h2>
-    <p class="section-desc">
+    <h2 class="section-title" data-ar-html="باقات <span>الاشتراك</span>" data-en-html="Membership <span>Packages</span>">باقات <span>الاشتراك</span></h2>
+    <p class="section-desc" data-ar="خطط شاملة للتمارين والتغذية مع متابعة مستمرة لتحقيق أفضل النتائج." data-en="Complete training and nutrition plans with ongoing coaching support.">
       خطط شاملة للتمارين والتغذية مع متابعة مستمرة لتحقيق أفضل النتائج.
     </p>
 
     <div class="pricing-grid">
       <article class="price-card">
         <div>
-          <span class="price-badge">التمارين والتغذية</span>
-          <h3>باقة 3 أشهر</h3>
-          <div class="price-now">500 <span>ر.س / 3 أشهر</span></div>
+          <span class="price-badge" data-ar="التمارين والتغذية" data-en="Training & Nutrition">التمارين والتغذية</span>
+          <h3 data-ar="باقة 3 أشهر" data-en="3-Month Plan">باقة 3 أشهر</h3>
+          <div class="price-now">500 <span data-ar="ر.س / 3 أشهر" data-en="SAR / 3 mo">ر.س / 3 أشهر</span></div>
           <div class="price-old-row">
-            <span class="price-old">1,000 ر.س</span>
+            <span class="price-old">1,000 SAR</span>
             <span class="discount-pill">-50%</span>
           </div>
-          <p>
+          <p data-ar="مثالية لمن يرغب في بدء رحلته الصحية وبناء عادات مستمرة بخطة متكاملة ودعم مستمر." data-en="Ideal for starting your fitness journey and building lasting habits with full support.">
             مثالية لمن يرغب في بدء رحلته الصحية وبناء عادات مستمرة بخطة متكاملة ودعم مستمر.
           </p>
         </div>
-        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%A3%D8%B4%D9%87%D8%B1%20(500%20%D8%B1.%D8%B3)">
+        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%A3%D8%B4%D9%87%D8%B1%20(500%20%D8%B1.%D8%B3)" data-ar="اشترك الآن" data-en="Subscribe Now">
           اشترك الآن
         </a>
       </article>
 
       <article class="price-card">
         <div>
-          <span class="price-badge">التمارين والتغذية</span>
-          <h3>باقة 6 أشهر</h3>
-          <div class="price-now">1,000 <span>ر.س / 6 أشهر</span></div>
+          <span class="price-badge" data-ar="التمارين والتغذية" data-en="Training & Nutrition">التمارين والتغذية</span>
+          <h3 data-ar="باقة 6 أشهر" data-en="6-Month Plan">باقة 6 أشهر</h3>
+          <div class="price-now">1,000 <span data-ar="ر.س / 6 أشهر" data-en="SAR / 6 mo">ر.س / 6 أشهر</span></div>
           <div class="price-old-row">
-            <span class="price-old">2,000 ر.س</span>
+            <span class="price-old">2,000 SAR</span>
             <span class="discount-pill">-50%</span>
           </div>
-          <p>
+          <p data-ar="الخيار الأفضل لتحقيق نتائج واضحة والحفاظ على الاستمرارية، مع متابعة تساعدك على الالتزام والوصول إلى هدفك." data-en="Best choice for visible results and consistency with dedicated follow-up.">
             الخيار الأفضل لتحقيق نتائج واضحة والحفاظ على الاستمرارية، مع متابعة تساعدك على الالتزام والوصول إلى هدفك.
           </p>
         </div>
-        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%206%20%D8%A3%D8%B4%D9%87%D8%B1%20(1000%20%D8%B1.%D8%B3)">
+        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%206%20%D8%A3%D8%B4%D9%87%D8%B1%20(1000%20%D8%B1.%D8%B3)" data-ar="اشترك الآن" data-en="Subscribe Now">
           اشترك الآن
         </a>
       </article>
 
       <article class="price-card">
         <div>
-          <span class="price-badge">التمارين والتغذية</span>
-          <h3>الباقة السنوية</h3>
-          <div class="price-now">1,600 <span>ر.س / 12 شهر</span></div>
+          <span class="price-badge" data-ar="التمارين والتغذية" data-en="Training & Nutrition">التمارين والتغذية</span>
+          <h3 data-ar="الباقة السنوية" data-en="Annual Plan">الباقة السنوية</h3>
+          <div class="price-now">1,600 <span data-ar="ر.س / 12 شهر" data-en="SAR / 12 mo">ر.س / 12 شهر</span></div>
           <div class="price-old-row">
-            <span class="price-old">3,200 ر.س</span>
+            <span class="price-old">3,200 SAR</span>
             <span class="discount-pill">-50%</span>
           </div>
-          <p>
+          <p data-ar="أفضل قيمة وأكثر توفيراً! مناسبة لمن يبحث عن تغيير حقيقي ومستدام في أسلوب حياته، مع برنامج متكامل ومتابعة طوال فترة الاشتراك." data-en="Best value for a sustainable lifestyle transformation with full year coaching.">
             أفضل قيمة وأكثر توفيراً! مناسبة لمن يبحث عن تغيير حقيقي ومستدام في أسلوب حياته، مع برنامج متكامل ومتابعة طوال فترة الاشتراك.
           </p>
         </div>
-        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9%20(1600%20%D8%B1.%D8%B3)">
+        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9%20(1600%20%D8%B1.%D8%B3)" data-ar="اشترك الآن" data-en="Subscribe Now">
           اشترك الآن
         </a>
       </article>
@@ -663,28 +740,28 @@ footer a{color:var(--gold)}
 <section class="process" id="process">
   <div class="container">
     <div class="eyebrow">YOUR JOURNEY</div>
-    <h2 class="section-title">كيف تبدأ <span>رحلتك؟</span></h2>
-    <p class="section-desc">خطوات واضحة من أول تواصل حتى متابعة تقدمك.</p>
+    <h2 class="section-title" data-ar-html="كيف تبدأ <span>رحلتك؟</span>" data-en-html="How It <span>Works</span>">كيف تبدأ <span>رحلتك؟</span></h2>
+    <p class="section-desc" data-ar="خطوات واضحة من أول تواصل حتى متابعة تقدمك." data-en="Clear steps from your first message to ongoing progress.">خطوات واضحة من أول تواصل حتى متابعة تقدمك.</p>
     <div class="process-grid">
       <div class="step">
         <strong>01</strong>
-        <h3>تحديد الهدف</h3>
-        <p>نتعرف على هدفك ومستواك واحتياجاتك.</p>
+        <h3 data-ar="تحديد الهدف" data-en="Set Your Goal">تحديد الهدف</h3>
+        <p data-ar="نتعرف على هدفك ومستواك واحتياجاتك." data-en="We identify your goal, fitness level, and needs.">نتعرف على هدفك ومستواك واحتياجاتك.</p>
       </div>
       <div class="step">
         <strong>02</strong>
-        <h3>تقييم البداية</h3>
-        <p>مراجعة المعلومات والقياسات المتاحة.</p>
+        <h3 data-ar="تقييم البداية" data-en="Assessment">تقييم البداية</h3>
+        <p data-ar="مراجعة المعلومات والقياسات المتاحة." data-en="Reviewing your stats and measurements.">مراجعة المعلومات والقياسات المتاحة.</p>
       </div>
       <div class="step">
         <strong>03</strong>
-        <h3>تصميم البرنامج</h3>
-        <p>اختيار خطة تدريب مناسبة لقدراتك وجدولك.</p>
+        <h3 data-ar="تصميم البرنامج" data-en="Custom Plan">تصميم البرنامج</h3>
+        <p data-ar="اختيار خطة تدريب مناسبة لقدراتك وجدولك." data-en="Designing a plan tailored to your schedule.">اختيار خطة تدريب مناسبة لقدراتك وجدولك.</p>
       </div>
       <div class="step">
         <strong>04</strong>
-        <h3>المتابعة والتطوير</h3>
-        <p>مراجعة التقدم وتطوير الخطة حسب النتائج.</p>
+        <h3 data-ar="المتابعة والتطوير" data-en="Follow-up">المتابعة والتطوير</h3>
+        <p data-ar="مراجعة التقدم وتطوير الخطة حسب النتائج." data-en="Tracking results and upgrading your plan.">مراجعة التقدم وتطوير الخطة حسب النتائج.</p>
       </div>
     </div>
   </div>
@@ -693,19 +770,19 @@ footer a{color:var(--gold)}
 <section id="faq">
   <div class="container">
     <div class="eyebrow">FAQ</div>
-    <h2 class="section-title">الأسئلة <span>الشائعة</span></h2>
+    <h2 class="section-title" data-ar-html="الأسئلة <span>الشائعة</span>" data-en-html="Frequently Asked <span>Questions</span>">الأسئلة <span>الشائعة</span></h2>
     <div class="faq-list">
       <details>
-        <summary>هل أستطيع البدء إذا كنت مبتدئًا؟</summary>
-        <p>نعم، يمكن تصميم برنامج يتناسب مع مستواك الحالي وخبرتك التدريبية.</p>
+        <summary data-ar="هل أستطيع البدء إذا كنت مبتدئًا؟" data-en="Can I start as a beginner?">هل أستطيع البدء إذا كنت مبتدئًا؟</summary>
+        <p data-ar="نعم، يمكن تصميم برنامج يتناسب مع مستواك الحالي وخبرتك التدريبية." data-en="Yes, programs are tailored to your current level and experience.">نعم، يمكن تصميم برنامج يتناسب مع مستواك الحالي وخبرتك التدريبية.</p>
       </details>
       <details>
-        <summary>هل التدريب مخصص لبناء العضلات فقط؟</summary>
-        <p>لا، تشمل البرامج بناء العضلات، خسارة الدهون، الرشاقة، السرعة، القوة الانفجارية، والإعداد البدني للاعبي كرة القدم.</p>
+        <summary data-ar="هل التدريب مخصص لبناء العضلات فقط؟" data-en="Is training only for bodybuilding?">هل التدريب مخصص لبناء العضلات فقط؟</summary>
+        <p data-ar="لا، تشمل البرامج بناء العضلات، خسارة الدهون، الرشاقة، السرعة، القوة الانفجارية، والإعداد البدني للاعبي كرة القدم." data-en="No, plans cover muscle building, fat loss, agility, speed, explosive power, and football conditioning.">لا، تشمل البرامج بناء العضلات، خسارة الدهون، الرشاقة، السرعة، القوة الانفجارية، والإعداد البدني للاعبي كرة القدم.</p>
       </details>
       <details>
-        <summary>كيف أتواصل لبدء التدريب؟</summary>
-        <p>يمكنك التواصل مباشرة عبر واتساب أو البريد الإلكتروني لمناقشة هدفك والتعرف على تفاصيل التدريب.</p>
+        <summary data-ar="كيف أتواصل لبدء التدريب؟" data-en="How do I get started?">كيف أتواصل لبدء التدريب؟</summary>
+        <p data-ar="يمكنك التواصل مباشرة عبر واتساب أو البريد الإلكتروني لمناقشة هدفك والتعرف على تفاصيل التدريب." data-en="Reach out directly via WhatsApp or email to discuss your goal and get started.">يمكنك التواصل مباشرة عبر واتساب أو البريد الإلكتروني لمناقشة هدفك والتعرف على تفاصيل التدريب.</p>
       </details>
     </div>
   </div>
@@ -714,39 +791,39 @@ footer a{color:var(--gold)}
 <section class="contact" id="contact">
   <div class="container">
     <div class="eyebrow">YOUR NEXT LEVEL STARTS HERE</div>
-    <h2 class="section-title">رحلتك تبدأ <span>بقرار.</span></h2>
-    <p class="section-desc">
+    <h2 class="section-title" data-ar-html="رحلتك تبدأ <span>بقرار.</span>" data-en-html="Your Journey Starts <span>With a Decision.</span>">رحلتك تبدأ <span>بقرار.</span></h2>
+    <p class="section-desc" data-ar="حدد هدفك، وخذ الخطوة الأولى نحو نسخة أقوى من نفسك. يسعدني التواصل معك ومناقشة احتياجاتك التدريبية." data-en="Set your goal and take the first step toward a stronger version of yourself.">
       حدد هدفك، وخذ الخطوة الأولى نحو نسخة أقوى من نفسك.
       يسعدني التواصل معك ومناقشة احتياجاتك التدريبية.
     </p>
     <div class="actions">
-      <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8">
+      <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8" data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">
         تواصل عبر واتساب
       </a>
       <a class="btn btn-outline" href="mailto:Filtarboy@gmail.com">
         Filtarboy@gmail.com
       </a>
     </div>
-    <p style="margin-top:20px">الخرج، المملكة العربية السعودية</p>
+    <p style="margin-top:20px" data-ar="الخرج، المملكة العربية السعودية" data-en="Al-Kharj, Saudi Arabia">الخرج، المملكة العربية السعودية</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="container">
-    FILTAR FITNESS © 2026 — جميع الحقوق محفوظة
+    FILTAR FITNESS © 2026 — <span data-ar="جميع الحقوق محفوظة" data-en="All Rights Reserved">جميع الحقوق محفوظة</span>
     <br>Mohammed Abdelqader | Personal Fitness & Athletic Coach
     <br><a href="mailto:Filtarboy@gmail.com">Filtarboy@gmail.com</a>
     <div class="legal-links">
-      <button type="button" onclick="openModal('privacyModal')">سياسة الخصوصية</button>
-      <button type="button" onclick="openModal('termsModal')">الشروط والأحكام</button>
+      <button type="button" onclick="openModal('privacyModal')" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</button>
+      <button type="button" onclick="openModal('termsModal')" data-ar="الشروط والأحكام" data-en="Terms & Conditions">الشروط والأحكام</button>
     </div>
   </div>
 </footer>
 
 <div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this)closeModal('privacyModal')">
   <div class="modal-box">
-    <button type="button" class="modal-close" onclick="closeModal('privacyModal')">إغلاق ✕</button>
+    <button type="button" class="modal-close" onclick="closeModal('privacyModal')">✕</button>
     <h3>سياسة الخصوصية — FILTAR FITNESS</h3>
     <h4>1. المعلومات التي نجمعها</h4>
     <p>نجمع فقط البيانات التي تقدمها طوعاً عند التواصل عبر واتساب أو البريد الإلكتروني (مثل الاسم، العمر، الوزن، الأهداف الرياضية، أو القياسات البدنية) لغرض تصميم ومتابعة برنامجك التدريبي.</p>
@@ -761,7 +838,7 @@ footer a{color:var(--gold)}
 
 <div class="modal-backdrop" id="termsModal" onclick="if(event.target===this)closeModal('termsModal')">
   <div class="modal-box">
-    <button type="button" class="modal-close" onclick="closeModal('termsModal')">إغلاق ✕</button>
+    <button type="button" class="modal-close" onclick="closeModal('termsModal')">✕</button>
     <h3>الشروط والأحكام — FILTAR FITNESS</h3>
     <h4>1. طبيعة الخدمة</h4>
     <p>تقدم FILTAR FITNESS برامج تدريب رياضي، لياقة بدنية، وإعداد بدني وإرشادات غذائية عامة مخصصة لأهداف المتدرب، ولا تُعد بديلاً عن الاستشارة الطبية المتخصصة.</p>
@@ -778,6 +855,34 @@ footer a{color:var(--gold)}
    target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">✆</a>
 
 <script>
+let currentLang = 'ar';
+function toggleMenu(){
+  const m = document.getElementById('shortcutsMenu');
+  const b = document.getElementById('menuBtn');
+  m.classList.toggle('open');
+  b.textContent = m.classList.contains('open') ? '✕' : '☰';
+}
+function closeMenu(){
+  document.getElementById('shortcutsMenu').classList.remove('open');
+  document.getElementById('menuBtn').textContent = '☰';
+}
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  document.getElementById('themeBtn').textContent =
+    document.body.classList.contains('light') ? '🌙' : '☀️';
+}
+function toggleLang(){
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'AR';
+  document.querySelectorAll('[data-ar]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + currentLang);
+  });
+  document.querySelectorAll('[data-ar-html]').forEach(el => {
+    el.innerHTML = el.getAttribute('data-' + currentLang + '-html');
+  });
+}
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 </script>
