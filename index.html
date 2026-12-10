@@ -341,10 +341,10 @@ html[dir="ltr"] .sec-header-box{
   font-size:13px;font-weight:800;color:var(--gold);
 }
 
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .price-card{
   display:flex;flex-direction:column;justify-content:space-between;
-  padding:22px;background:var(--card);
+  padding:20px;background:var(--card);
   border:1px solid #d5ad6355;border-radius:16px;transition:.25s;
 }
 .price-card:hover{border-color:var(--gold);transform:translateY(-3px)}
@@ -353,10 +353,10 @@ html[dir="ltr"] .sec-header-box{
   border-radius:999px;background:#d5ad6320;color:var(--gold);
   border:1px solid #d5ad6355;font-size:12px;font-weight:800;
 }
-.price-card h3{font-size:20px;margin:12px 0 6px}
-.price-now{font-size:30px;font-weight:900;color:var(--white);line-height:1.2}
+.price-card h3{font-size:19px;margin:12px 0 6px}
+.price-now{font-size:28px;font-weight:900;color:var(--white);line-height:1.2}
 .price-now span{font-size:13px;color:var(--muted);font-weight:600}
-.price-old-row{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.price-old-row{display:flex;align-items:center;gap:10px;margin:6px 0 12px;min-height:24px}
 .price-old{color:var(--muted);text-decoration:line-through;font-size:14px}
 .discount-pill{
   padding:3px 10px;border-radius:999px;
@@ -473,6 +473,7 @@ footer a{color:var(--gold)}
   color:white;font-size:22px;
   box-shadow:0 5px 22px #0008;
 }
+@media(max-width:960px){.pricing-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){nav.desktop-nav{display:none}}
 @media(max-width:800px){
   section{padding:22px 0}
@@ -481,9 +482,10 @@ footer a{color:var(--gold)}
   .hero-box .actions .btn,.contact-box .actions .btn{flex:1 1 calc(50% - 6px);padding:11px 12px;font-size:13px}
   .sec-header-box{padding:15px 16px;margin-bottom:12px}
   .sec-body-box,.tool-box,.subsection-box,.about-content-box,.price-card,.card{padding:16px}
-  .about-grid,.cards,.pricing-grid,.phones-grid,.form-grid{grid-template-columns:1fr}
+  .about-grid,.cards,.phones-grid,.form-grid{grid-template-columns:1fr}
   .fitness-cards,.process-grid{grid-template-columns:1fr 1fr}
 }
+@media(max-width:600px){.pricing-grid{grid-template-columns:1fr}}
 @media(max-width:450px){
   .fitness-cards,.process-grid{grid-template-columns:1fr}
   .section-title{font-size:24px}
@@ -871,6 +873,23 @@ footer a{color:var(--gold)}
 
     <div class="sec-body-box">
       <div class="pricing-grid">
+        <article class="price-card">
+          <div>
+            <span class="price-badge" data-ar="باقة تجريبية" data-en="Trial Package">باقة تجريبية</span>
+            <h3 data-ar="الباقة التجريبية (شهر)" data-en="1-Month Trial Plan">الباقة التجريبية (شهر)</h3>
+            <div class="price-now">250 <span data-ar="ر.س / شهر" data-en="SAR / 1 mo">ر.س / شهر</span></div>
+            <div class="price-old-row">
+              <span style="color:var(--gold);font-size:13px;font-weight:700" data-ar="للمشتركين الجدد" data-en="For new clients">للمشتركين الجدد</span>
+            </div>
+            <p data-ar="مناسبة لتجربة برنامج التمارين والتغذية والمتابعة لمدة شهر كامل قبل الالتزام بباقة أطول." data-en="Great for experiencing training, nutrition, and coaching for one full month.">
+              مناسبة لتجربة برنامج التمارين والتغذية والمتابعة لمدة شهر كامل قبل الالتزام بباقة أطول.
+            </p>
+          </div>
+          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D8%B4%D9%87%D8%B1%20(250%20%D8%B1.%D8%B3)" data-ar="اشترك الآن" data-en="Subscribe Now">
+            اشترك الآن
+          </a>
+        </article>
+
         <article class="price-card">
           <div>
             <span class="price-badge" data-ar="التمارين والتغذية" data-en="Training & Nutrition">التمارين والتغذية</span>
