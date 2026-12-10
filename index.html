@@ -508,6 +508,7 @@ footer a{color:var(--gold)}
       <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
       <a href="#assessment" data-ar="التقييم" data-en="Assessment">التقييم</a>
       <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+      <a href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener" style="color:var(--gold)" data-ar="دخول المشتركين" data-en="Client App">دخول المشتركين</a>
     </nav>
 
     <div class="top-controls">
@@ -525,7 +526,9 @@ footer a{color:var(--gold)}
       <a href="#results" onclick="closeMenu()" data-ar="آراء المتدربين" data-en="Client Reviews">آراء المتدربين</a>
       <a href="#assessment" onclick="closeMenu()" data-ar="استمارة التقييم" data-en="Quick Assessment">استمارة التقييم</a>
       <a href="#faq" onclick="closeMenu()" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
-      <a href="#packages" onclick="closeMenu()" class="menu-highlight" data-ar="الباقات والاشتراك" data-en="Packages">الباقات والاشتراك</a>
+      <a href="#packages" onclick="closeMenu()" data-ar="الباقات والاشتراك" data-en="Packages">الباقات والاشتراك</a>
+      <a href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener" class="menu-highlight" onclick="closeMenu()" data-ar="📱 دخول المشتركين (التطبيق)" data-en="📱 Client App Login">📱 دخول المشتركين (التطبيق)</a>
+      <a href="https://filtarboy-sudo.github.io/filtar-fitness-app/FILTAR.apk" target="_blank" rel="noopener" onclick="closeMenu()" data-ar="⬇️ تحميل التطبيق (Android APK)" data-en="⬇️ Download Android APK">⬇️ تحميل التطبيق (Android APK)</a>
     </div>
   </div>
 </header>
@@ -542,6 +545,8 @@ footer a{color:var(--gold)}
       <div class="actions">
         <a class="btn" href="#assessment" data-ar="ابدأ تقييمك الآن" data-en="Start Assessment">ابدأ تقييمك الآن</a>
         <a class="btn btn-outline" href="#packages" data-ar="عرض الباقات" data-en="View Packages">عرض الباقات</a>
+        <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener" data-ar="📱 دخول المشتركين" data-en="📱 Client App">📱 دخول المشتركين</a>
+        <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/FILTAR.apk" target="_blank" rel="noopener" data-ar="⬇️ تحميل التطبيق (APK)" data-en="⬇️ Download APK">⬇️ تحميل التطبيق (APK)</a>
       </div>
     </div>
   </div>
@@ -1041,6 +1046,12 @@ footer a{color:var(--gold)}
         <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8" data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">
           تواصل عبر واتساب
         </a>
+        <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener" data-ar="📱 دخول المشتركين" data-en="📱 Client App">
+          📱 دخول المشتركين
+        </a>
+        <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/FILTAR.apk" target="_blank" rel="noopener" data-ar="⬇️ تحميل التطبيق (APK)" data-en="⬇️ Download APK">
+          ⬇️ تحميل التطبيق (APK)
+        </a>
         <a class="btn btn-outline" href="mailto:Filtarboy@gmail.com">
           Filtarboy@gmail.com
         </a>
@@ -1179,10 +1190,9 @@ function sendAssessment(){
 }
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
-  if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) {
+  navigator["serviceWorker"].register('sw.js');
 }
-
 </script>
 
 </body>
