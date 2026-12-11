@@ -613,8 +613,8 @@ footer a{color:var(--gold)}
       </div>
       <div class="about-frame">
         <img class="about-image"
-          src="coach.jpg"
-          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/%E2%80%AAcoach.jpg';}"
+          src="%E2%80%AAcoach.jpg"
+          onerror="var s=['coach.jpg','https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/%E2%80%AAcoach.jpg','https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/coach.jpg','logo.png.png'];var i=+(this.dataset.fbi||0);if(i<s.length){this.dataset.fbi=i+1;this.src=s[i];}"
           alt="المدرب محمد عبدالقادر" loading="lazy">
       </div>
     </div>
@@ -1219,6 +1219,10 @@ function applyLang(){
   document.querySelectorAll('[data-ar-ph]').forEach(el => {
     el.placeholder = el.getAttribute('data-' + currentLang + '-ph');
   });
+  const calcRes = document.getElementById('calcResult');
+  if (calcRes && calcRes.classList.contains('show')) {
+    calcMacros();
+  }
 }
 function toggleLang(){
   currentLang = currentLang === 'ar' ? 'en' : 'ar';
