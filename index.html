@@ -4,39 +4,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d0d0b">
-<meta name="description" content="FILTAR FITNESS - تدريب كمال الأجسام واللياقة البدنية والإعداد البدني للاعبي كرة القدم. بناء العضلات، الرشاقة، السرعة، والقوة الانفجارية في الخرج، السعودية.">
+<meta name="description" content="FILTAR FITNESS - تدريب شخصي احترافي لكمال الأجسام، خسارة الدهون، اللياقة البدنية، والإعداد البدني للاعبي كرة القدم مع الكابتن محمد عبدالقادر في الخرج، السعودية.">
+<meta name="keywords" content="FILTAR FITNESS, تدريب شخصي, كمال أجسام, لياقة بدنية, إعداد بدني كرة قدم, خسارة دهون, الخرج, السعودية, محمد عبدالقادر">
+<link rel="canonical" href="https://filtarboy-sudo.github.io/filtar-fitness/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="FILTAR FITNESS | التدريب الشخصي والإعداد البدني">
+<meta property="og:description" content="اصنع قوتك وابنِ نسختك الأفضل مع الكابتن محمد عبدالقادر — برامج كمال أجسام، تغذية، وإعداد بدني للاعبي كرة القدم.">
+<meta property="og:url" content="https://filtarboy-sudo.github.io/filtar-fitness/">
+<meta property="og:image" content="https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/logo.png.png">
+<meta property="og:locale" content="ar_SA">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FILTAR FITNESS | Mohammed Abdelqader">
+<meta name="twitter:description" content="تدريب مبني على العلم والانضباط — كمال الأجسام، خسارة الدهون، والإعداد البدني في الخرج، السعودية.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/logo.png.png">
+
 <title>FILTAR FITNESS | Mohammed Abdelqader</title>
 <link rel="icon" type="image/png" href="logo.png.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="logo.png.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsActivityLocation",
+  "name": "FILTAR FITNESS",
+  "url": "https://filtarboy-sudo.github.io/filtar-fitness/",
+  "logo": "https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/logo.png.png",
+  "image": "https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/logo.png.png",
+  "description": "تدريب كمال الأجسام واللياقة البدنية والإعداد البدني للاعبي كرة القدم في الخرج، المملكة العربية السعودية.",
+  "email": "Filtarboy@gmail.com",
+  "telephone": "+966548836046",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Al-Kharj",
+    "addressCountry": "SA"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Mohammed Abdelqader",
+    "jobTitle": "Personal Fitness & Athletic Conditioning Coach"
+  },
+  "sameAs": [
+    "https://www.instagram.com/filtar_fitness",
+    "https://www.tiktok.com/@fbm77",
+    "https://www.snapchat.com/add/filtarboy"
+  ]
+}
+</script>
 
 <style>
 :root {
-  --bg:#0d0d0b;
-  --panel:#151511;
-  --card:#1c1b16;
+  --bg:#090907;
+  --panel:#13120e;
+  --card:linear-gradient(145deg,#1b1a14 0%,#12110d 100%);
+  --card-flat:#191812;
   --phone:#10100d;
   --phone-item:#191813;
   --gold:#d5ad63;
-  --gold-light:#f0d59d;
-  --white:#f5f2ea;
-  --muted:#a6a095;
-  --border:#ffffff14;
-  --header-bg:#0d0d0be8;
+  --gold-light:#f2d89f;
+  --gold-glow:rgba(213,173,99,0.22);
+  --white:#f7f4ec;
+  --muted:#aca598;
+  --border:rgba(213,173,99,0.18);
+  --header-bg:rgba(10,10,8,0.88);
+  --shadow:0 18px 45px rgba(0,0,0,0.48);
 }
 body.light{
-  --bg:#f4f0e6;
-  --panel:#ebe4d5;
-  --card:#ffffff;
+  --bg:#f5f1e8;
+  --panel:#ebe4d6;
+  --card:linear-gradient(145deg,#ffffff 0%,#faf7f0 100%);
+  --card-flat:#ffffff;
   --phone:#ffffff;
   --phone-item:#f4efe5;
+  --gold:#a87d2d;
+  --gold-light:#c6963d;
+  --gold-glow:rgba(168,125,45,0.14);
   --white:#181510;
   --muted:#5e574b;
-  --border:#00000018;
-  --header-bg:#f4f0e6e8;
+  --border:rgba(168,125,45,0.22);
+  --header-bg:rgba(245,241,232,0.9);
+  --shadow:0 12px 30px rgba(0,0,0,0.08);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -48,18 +101,32 @@ body{
   line-height:1.75;
   overflow-x:hidden;
   transition:background .3s,color .3s;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
 }
+input,select,textarea{
+  -webkit-user-select:text;
+  user-select:text;
+  -webkit-touch-callout:default;
+}
+img{-webkit-user-drag:none;user-drag:none}
 a{text-decoration:none;color:inherit}
-.container{width:min(1140px,92%);margin:auto}
+:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+  border-radius:8px;
+}
+.container{width:min(1160px,92%);margin:auto}
 
 header{
   position:sticky;top:0;z-index:30;
   background:var(--header-bg);
   border-bottom:1px solid var(--border);
-  backdrop-filter:blur(14px);
+  backdrop-filter:blur(16px);
 }
 .nav{
-  min-height:66px;display:flex;
+  min-height:68px;display:flex;
   align-items:center;justify-content:space-between;
   gap:10px;position:relative;
 }
@@ -67,27 +134,27 @@ header{
   display:flex;align-items:center;gap:10px;
   font-size:19px;font-weight:900;letter-spacing:.8px;
 }
-.logo img{height:46px;width:46px;object-fit:contain;border-radius:8px}
+.logo img{height:46px;width:46px;object-fit:contain;border-radius:10px;border:1px solid var(--border)}
 .logo span{color:var(--gold)}
 nav.desktop-nav{display:flex;align-items:center;gap:16px}
-nav.desktop-nav a{font-size:13px;font-weight:700;color:var(--muted);transition:.2s}
+nav.desktop-nav a{font-size:13px;font-weight:700;color:var(--muted);transition:color .2s}
 nav.desktop-nav a:hover{color:var(--gold)}
 
 .top-controls{display:flex;align-items:center;gap:8px}
 .icon-btn{
   height:38px;min-width:38px;padding:0 11px;
   border-radius:10px;background:var(--panel);
-  border:1px solid #d5ad6350;color:var(--white);
+  border:1px solid var(--border);color:var(--white);
   font-family:inherit;font-size:13px;font-weight:800;
   cursor:pointer;display:grid;place-items:center;transition:.2s;
 }
 .icon-btn:hover{border-color:var(--gold);color:var(--gold)}
 
 .shortcuts-menu{
-  display:none;position:absolute;top:72px;left:0;
-  width:min(290px,88vw);background:var(--panel);
+  display:none;position:absolute;top:74px;left:0;
+  width:min(295px,88vw);background:var(--panel);
   border:1px solid var(--gold);border-radius:16px;
-  padding:12px;box-shadow:0 20px 50px #00000090;z-index:40;
+  padding:12px;box-shadow:0 20px 50px rgba(0,0,0,0.6);z-index:40;
 }
 html[dir="ltr"] .shortcuts-menu{left:auto;right:0}
 .shortcuts-menu.open{display:flex;flex-direction:column;gap:4px}
@@ -95,41 +162,43 @@ html[dir="ltr"] .shortcuts-menu{left:auto;right:0}
   padding:9px 14px;border-radius:10px;
   font-size:14px;font-weight:700;color:var(--white);transition:.2s;
 }
-.shortcuts-menu a:hover{background:#d5ad6322;color:var(--gold)}
+.shortcuts-menu a:hover{background:var(--gold-glow);color:var(--gold)}
 .shortcuts-menu a.menu-highlight{
   margin-top:4px;text-align:center;border:1px solid var(--gold);
-  background:#d5ad6320;color:var(--gold);font-weight:900;
+  background:var(--gold-glow);color:var(--gold);font-weight:900;
 }
 
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 22px;border-radius:10px;
-  background:var(--gold);color:#17140e;
-  font-weight:900;font-family:inherit;font-size:14px;
-  transition:.25s;border:1px solid var(--gold);
-  cursor:pointer;text-align:center;
+  padding:12px 22px;border-radius:12px;
+  background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 100%);
+  color:#15120b;font-weight:900;font-family:inherit;font-size:14px;
+  transition:transform .2s,box-shadow .2s,filter .2s;
+  border:1px solid var(--gold);cursor:pointer;text-align:center;
+  box-shadow:0 8px 20px rgba(213,173,99,0.2);
 }
-.btn:hover{background:var(--gold-light);transform:translateY(-2px)}
-.btn-outline{background:transparent;color:var(--gold)}
-.btn-outline:hover{background:var(--gold);color:#17140e}
+.btn:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 12px 26px rgba(213,173,99,0.3)}
+.btn-outline{background:transparent;color:var(--gold);box-shadow:none}
+.btn-outline:hover{background:var(--gold);color:#15120b}
 
 .hero{
   display:flex;align-items:center;
-  padding:34px 0;
+  padding:46px 0;
   background:
-  linear-gradient(90deg,#0d0d0be0 10%,#0d0d0bb8 55%,#0d0d0b45 100%),
+  radial-gradient(circle at 80% 25%,rgba(213,173,99,0.16),transparent 45%),
+  linear-gradient(90deg,#090907ea 12%,#090907c2 58%,#09090755 100%),
   url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1800&q=85")
   center/cover;
-  color:#f5f2ea;
+  color:#f7f4ec;
 }
 .hero-box{
-  max-width:660px;
-  padding:28px 30px;
-  border-radius:20px;
-  background:rgba(15,15,12,0.84);
-  border:1px solid rgba(213,173,99,0.5);
-  backdrop-filter:blur(12px);
-  box-shadow:0 16px 40px #00000065;
+  max-width:680px;
+  padding:32px 34px;
+  border-radius:22px;
+  background:rgba(13,13,10,0.84);
+  border:1px solid rgba(213,173,99,0.48);
+  backdrop-filter:blur(14px);
+  box-shadow:var(--shadow);
 }
 .eyebrow{
   color:var(--gold);font-size:11px;
@@ -140,69 +209,70 @@ h1{
   line-height:1.22;margin:10px 0 12px;font-weight:900;
 }
 h1 span{color:var(--gold)}
-.hero p{
-  color:#d6d0c5;line-height:1.85;font-size:15px;margin:0;
-}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero p{color:#dad4c8;line-height:1.85;font-size:15px;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 
-section{padding:34px 0}
+section{padding:38px 0}
 .alt-bg{background:var(--panel)}
 
 .sec-header-box{
-  padding:18px 22px;
-  border-radius:16px;
-  background:var(--card);
-  border:1px solid #d5ad6345;
-  border-right:4px solid var(--gold);
-  margin-bottom:16px;
-}
-html[dir="ltr"] .sec-header-box{
-  border-right:1px solid #d5ad6345;
-  border-left:4px solid var(--gold);
-}
-.section-title{font-size:28px;margin:4px 0;line-height:1.3}
-.section-title span{color:var(--gold)}
-.section-desc{color:var(--muted);line-height:1.8;max-width:680px;margin:0;font-size:14px}
-
-.sec-body-box{
-  padding:20px;
+  padding:20px 24px;
   border-radius:18px;
   background:var(--card);
   border:1px solid var(--border);
+  border-right:4px solid var(--gold);
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
 }
-.alt-bg .sec-header-box,.alt-bg .sec-body-box{background:var(--bg)}
+html[dir="ltr"] .sec-header-box{
+  border-right:1px solid var(--border);
+  border-left:4px solid var(--gold);
+}
+.section-title{font-size:28px;margin:4px 0;line-height:1.3;font-weight:900}
+.section-title span{color:var(--gold)}
+.section-desc{color:var(--muted);line-height:1.8;max-width:700px;margin:0;font-size:14px}
+
+.sec-body-box{
+  padding:22px;
+  border-radius:20px;
+  background:var(--card);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.alt-bg .sec-header-box,.alt-bg .sec-body-box{background:var(--card-flat)}
 
 .subsection-box{
-  margin-top:18px;
-  padding:20px;
-  border-radius:18px;
+  margin-top:20px;
+  padding:22px;
+  border-radius:20px;
   background:var(--bg);
-  border:1px solid #d5ad6345;
+  border:1px solid var(--border);
 }
-.subsection-title{margin:0 0 4px;font-size:21px;font-weight:800}
+.subsection-title{margin:0 0 4px;font-size:22px;font-weight:900}
 .subsection-title span{color:var(--gold)}
 
 .about-grid{
   display:grid;grid-template-columns:1.1fr .9fr;
-  gap:16px;align-items:stretch;
+  gap:18px;align-items:stretch;
 }
 .about-content-box{
-  padding:24px;border-radius:18px;
+  padding:26px;border-radius:20px;
   background:var(--card);border:1px solid var(--border);
   display:flex;flex-direction:column;justify-content:center;
+  box-shadow:var(--shadow);
 }
 .about-content-box p{color:var(--muted);line-height:1.9;margin:0 0 12px;font-size:15px}
 .experience-pill{
   display:inline-block;width:fit-content;
-  margin-top:4px;padding:8px 16px;border-radius:10px;
-  background:#d5ad631a;border:1px solid #d5ad6350;
+  margin-top:6px;padding:8px 16px;border-radius:10px;
+  background:var(--gold-glow);border:1px solid var(--border);
   color:var(--gold);font-size:13px;font-weight:800;
 }
 .about-frame{
   border-radius:22px;border:2px solid var(--gold);
   padding:6px;background:var(--panel);
-  box-shadow:0 20px 45px #00000055;
-  display:flex;align-items:center;
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:center;
 }
 .about-image{
   display:block;width:100%;height:auto;max-height:540px;
@@ -210,93 +280,57 @@ html[dir="ltr"] .sec-header-box{
   filter:grayscale(100%) contrast(1.08);
 }
 
-.cards{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
-.fitness-cards{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:14px;margin-top:16px;
-}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fitness-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
 .card{
-  padding:20px;background:var(--panel);
-  border:1px solid var(--border);border-radius:14px;
-  transition:.25s;
+  padding:22px;background:var(--panel);
+  border:1px solid var(--border);border-radius:16px;
+  transition:border-color .25s,transform .25s;
 }
 .alt-bg .card{background:var(--card)}
 .card:hover{border-color:var(--gold);transform:translateY(-3px)}
-.card-highlight{border-color:#d5ad6355}
+.card-highlight{border-color:rgba(213,173,99,0.38)}
 .number{color:var(--gold);font-size:22px;font-weight:900;margin-bottom:6px}
-.card h3{margin:0 0 6px;font-size:16px}
+.card h3{margin:0 0 6px;font-size:16px;font-weight:800}
 .card p{color:var(--muted);line-height:1.75;font-size:13.5px;margin:0}
 
-.phones-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
+.phones-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .phone-frame{
   background:var(--phone);border:2px solid var(--gold);
-  border-radius:24px;padding:14px;
-  box-shadow:0 14px 35px #00000045;
+  border-radius:26px;padding:14px;
+  box-shadow:var(--shadow);
 }
-.phone-notch{
-  width:64px;height:5px;background:#d5ad6370;
-  border-radius:99px;margin:0 auto 12px;
-}
+.phone-notch{width:64px;height:5px;background:rgba(213,173,99,0.5);border-radius:99px;margin:0 auto 12px}
 .phone-head{
   display:flex;justify-content:space-between;align-items:center;
   padding-bottom:8px;border-bottom:1px solid var(--border);
   font-size:13px;font-weight:800;color:var(--gold);
 }
 .phone-body{padding-top:12px;font-size:12px}
-.macro-row{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:6px;margin:10px 0;text-align:center;
-}
-.macro-box{
-  background:var(--phone-item);border:1px solid var(--border);
-  border-radius:10px;padding:8px 4px;
-}
+.macro-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0;text-align:center}
+.macro-box{background:var(--phone-item);border:1px solid var(--border);border-radius:10px;padding:8px 4px}
 .macro-ico{font-size:15px;display:block;margin-bottom:2px}
 .macro-box strong{display:block;color:var(--gold);font-size:13px}
 .macro-box span{color:var(--muted);font-size:11px}
-.ing-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:6px;margin-top:8px;text-align:center;
-}
-.ing-item{
-  background:var(--phone-item);border-radius:10px;padding:8px 6px;
-  color:var(--white);font-size:11px;border:1px solid var(--border);
-}
+.ing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center}
+.ing-item{background:var(--phone-item);border-radius:10px;padding:8px 6px;color:var(--white);font-size:11px;border:1px solid var(--border)}
 .progress-banner{
-  background:var(--phone-item);border:1px solid #d5ad6350;
+  background:var(--phone-item);border:1px solid var(--border);
   border-radius:12px;padding:10px 12px;margin-bottom:8px;
   display:flex;justify-content:space-between;align-items:center;
 }
 .progress-pct{font-size:21px;font-weight:900;color:var(--gold)}
-.stat-mini{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:6px;margin:8px 0;text-align:center;
-}
-.stat-mini div{
-  background:var(--phone-item);border-radius:10px;padding:8px 4px;
-  border:1px solid var(--border);
-}
+.stat-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0;text-align:center}
+.stat-mini div{background:var(--phone-item);border-radius:10px;padding:8px 4px;border:1px solid var(--border)}
 .stat-mini strong{display:block;color:var(--white);font-size:13px}
 .stat-mini span{color:var(--muted);font-size:10px}
 .coach-note{
-  background:#d5ad6318;border:1px solid #d5ad6350;
+  background:var(--gold-glow);border:1px solid var(--border);
   border-radius:10px;padding:10px;margin-top:8px;
   color:var(--white);line-height:1.65;font-size:11px;
 }
-.days-row{
-  display:grid;grid-template-columns:repeat(7,1fr);
-  gap:4px;text-align:center;margin-bottom:10px;
-}
-.day-pill{
-  padding:6px 2px;border-radius:8px;
-  background:var(--phone-item);color:var(--muted);font-size:10px;
-}
+.days-row{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-bottom:10px}
+.day-pill{padding:6px 2px;border-radius:8px;background:var(--phone-item);color:var(--muted);font-size:10px}
 .day-pill.active{background:var(--gold);color:#17140e;font-weight:900}
 .workout-item{
   background:var(--phone-item);border:1px solid var(--border);
@@ -305,18 +339,14 @@ html[dir="ltr"] .sec-header-box{
 }
 .workout-item strong{display:block;font-size:12px;color:var(--white)}
 .workout-item span{font-size:11px;color:var(--muted)}
-.workout-tag{
-  padding:5px 11px;border-radius:99px;
-  background:var(--gold);color:#17140e;
-  font-size:10px;font-weight:900;white-space:nowrap;
-}
+.workout-tag{padding:5px 11px;border-radius:99px;background:var(--gold);color:#17140e;font-size:10px;font-weight:900;white-space:nowrap}
 
 .tool-box{
-  padding:22px;
+  padding:24px;
   background:var(--card);border:2px solid var(--gold);
-  border-radius:18px;box-shadow:0 14px 35px #00000040;
+  border-radius:20px;box-shadow:var(--shadow);
 }
-.alt-bg .tool-box{background:var(--bg)}
+.alt-bg .tool-box{background:var(--card-flat)}
 .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:13px;font-weight:700;color:var(--gold)}
@@ -325,13 +355,25 @@ html[dir="ltr"] .sec-header-box{
   border:1px solid var(--border);background:var(--panel);
   color:var(--white);font-family:inherit;font-size:14px;outline:none;
 }
-.alt-bg .field input,.alt-bg .field select{background:var(--card)}
+body.light .field input,body.light .field select{background:#f8f5ed}
 .field input:focus,.field select:focus{border-color:var(--gold)}
 .calc-result{display:none;margin-top:16px}
 .calc-result.show{display:block}
 .calc-lock-card{
   padding:18px;border-radius:14px;
   background:var(--panel);border:1px solid var(--gold);text-align:center;
+}
+.calc-metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0;
+}
+.calc-metric{
+  background:var(--card-flat);border:1px solid var(--border);
+  border-radius:10px;padding:10px 6px;
+}
+.calc-metric strong{display:block;font-size:18px;color:var(--gold);font-weight:900}
+.calc-metric span{font-size:11px;color:var(--muted)}
+.calc-disclaimer{
+  font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.7;
 }
 
 .stars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:8px}
@@ -344,24 +386,21 @@ html[dir="ltr"] .sec-header-box{
 .pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .price-card{
   display:flex;flex-direction:column;justify-content:space-between;
-  padding:20px;background:var(--card);
-  border:1px solid #d5ad6355;border-radius:16px;transition:.25s;
+  padding:22px;background:var(--card);
+  border:1px solid var(--border);border-radius:18px;transition:.25s;
 }
 .price-card:hover{border-color:var(--gold);transform:translateY(-3px)}
 .price-badge{
   display:inline-block;width:fit-content;padding:4px 12px;
-  border-radius:999px;background:#d5ad6320;color:var(--gold);
-  border:1px solid #d5ad6355;font-size:12px;font-weight:800;
+  border-radius:999px;background:var(--gold-glow);color:var(--gold);
+  border:1px solid var(--border);font-size:12px;font-weight:800;
 }
 .price-card h3{font-size:19px;margin:12px 0 6px}
 .price-now{font-size:28px;font-weight:900;color:var(--white);line-height:1.2}
 .price-now span{font-size:13px;color:var(--muted);font-weight:600}
 .price-old-row{display:flex;align-items:center;gap:10px;margin:6px 0 12px;min-height:24px}
 .price-old{color:var(--muted);text-decoration:line-through;font-size:14px}
-.discount-pill{
-  padding:3px 10px;border-radius:999px;
-  background:#b91c1c;color:#fff;font-size:12px;font-weight:800;
-}
+.discount-pill{padding:3px 10px;border-radius:999px;background:#b91c1c;color:#fff;font-size:12px;font-weight:800}
 .price-card p{color:var(--muted);font-size:13.5px;line-height:1.8;margin:0 0 16px}
 .price-card .btn{width:100%}
 
@@ -400,46 +439,38 @@ html[dir="ltr"] .sec-header-box{
 
 .contact{
   text-align:center;
-  background:linear-gradient(#0d0d0be8,#0d0d0be8),
+  background:linear-gradient(rgba(9,9,7,0.9),rgba(9,9,7,0.9)),
   url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85") center/cover;
-  color:#f5f2ea;
+  color:#f7f4ec;
 }
 .contact-box{
-  max-width:740px;margin:auto;padding:26px 22px;
-  border-radius:20px;background:rgba(15,15,12,0.82);
-  border:1px solid rgba(213,173,99,0.45);
+  max-width:760px;margin:auto;padding:28px 24px;
+  border-radius:22px;background:rgba(13,13,10,0.84);
+  border:1px solid rgba(213,173,99,0.48);
+  box-shadow:var(--shadow);
 }
 .contact p{color:#d0cbc1;line-height:1.85;margin:8px 0}
 .contact .section-desc{margin:8px auto;color:#c5c0b7}
 .contact .actions{justify-content:center}
 
-.social-links{
-  display:flex;justify-content:center;gap:10px;
-  flex-wrap:wrap;margin-top:18px;
-}
+.social-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .social-btn{
   display:inline-flex;align-items:center;gap:8px;
   padding:9px 16px;border-radius:999px;
-  background:#ffffff10;border:1px solid #d5ad6360;
-  color:#f5f2ea;font-size:13px;font-weight:700;transition:.2s;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(213,173,99,0.45);
+  color:#f7f4ec;font-size:13px;font-weight:700;transition:.2s;
 }
-.social-btn:hover{
-  background:var(--gold);color:#17140e;border-color:var(--gold);
-  transform:translateY(-2px);
-}
+.social-btn:hover{background:var(--gold);color:#17140e;border-color:var(--gold);transform:translateY(-2px)}
 .social-btn svg{width:17px;height:17px;fill:currentColor}
 footer .social-btn{background:var(--panel);color:var(--white)}
 
 footer{
-  padding:24px 0;text-align:center;
+  padding:26px 0;text-align:center;
   border-top:1px solid var(--border);
   color:var(--muted);font-size:13px;line-height:1.9;
 }
 footer a{color:var(--gold)}
-.legal-links{
-  margin-top:10px;display:flex;justify-content:center;
-  gap:16px;flex-wrap:wrap;
-}
+.legal-links{margin-top:10px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 .legal-links button{
   background:none;border:none;color:var(--gold);
   font-family:inherit;font-size:13px;cursor:pointer;
@@ -447,13 +478,13 @@ footer a{color:var(--gold)}
 }
 .modal-backdrop{
   display:none;position:fixed;inset:0;z-index:50;
-  background:#000000b8;backdrop-filter:blur(6px);
+  background:rgba(0,0,0,0.78);backdrop-filter:blur(6px);
   padding:16px;overflow-y:auto;
 }
 .modal-backdrop.open{display:grid;place-items:center}
 .modal-box{
   width:min(680px,100%);background:var(--panel);
-  border:1px solid var(--gold);border-radius:16px;
+  border:1px solid var(--gold);border-radius:18px;
   padding:22px;position:relative;max-height:85vh;overflow-y:auto;
 }
 .modal-box h3{margin:0 0 10px;color:var(--gold);font-size:20px}
@@ -461,7 +492,7 @@ footer a{color:var(--gold)}
 .modal-box p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.85}
 .modal-close{
   position:sticky;top:0;float:left;
-  background:var(--card);color:var(--gold);
+  background:var(--card-flat);color:var(--gold);
   border:1px solid var(--gold);border-radius:8px;
   padding:6px 12px;cursor:pointer;font-family:inherit;font-weight:800;
 }
@@ -471,19 +502,24 @@ footer a{color:var(--gold)}
   display:grid;place-items:center;
   border-radius:50%;background:#25d366;
   color:white;font-size:22px;
-  box-shadow:0 5px 22px #0008;
+  box-shadow:0 5px 22px rgba(0,0,0,0.5);
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
 }
 @media(max-width:960px){.pricing-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){nav.desktop-nav{display:none}}
 @media(max-width:800px){
-  section{padding:22px 0}
-  .hero{padding:20px 0;background-position:60% center}
-  .hero-box{padding:20px 18px}
+  section{padding:24px 0}
+  .hero{padding:24px 0;background-position:60% center}
+  .hero-box{padding:22px 18px}
   .hero-box .actions .btn,.contact-box .actions .btn{flex:1 1 calc(50% - 6px);padding:11px 12px;font-size:13px}
   .sec-header-box{padding:15px 16px;margin-bottom:12px}
   .sec-body-box,.tool-box,.subsection-box,.about-content-box,.price-card,.card{padding:16px}
   .about-grid,.cards,.phones-grid,.form-grid{grid-template-columns:1fr}
   .fitness-cards,.process-grid{grid-template-columns:1fr 1fr}
+  .calc-metrics{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:600px){.pricing-grid{grid-template-columns:1fr}}
 @media(max-width:450px){
@@ -502,23 +538,23 @@ footer a{color:var(--gold)}
 <header>
   <div class="container nav">
     <a class="logo" href="#home">
-      <img src="logo.png.png" alt="FILTAR FITNESS Logo" onerror="this.style.display='none'">
+      <img src="logo.png.png" alt="FILTAR FITNESS Logo" width="46" height="46" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/logo.png.png';}else{this.style.display='none';}">
       <div>FILTAR<span> FITNESS</span></div>
     </a>
 
-    <nav class="desktop-nav">
+    <nav class="desktop-nav" aria-label="التنقل الرئيسي">
       <a href="#about" data-ar="من أنا" data-en="About">من أنا</a>
       <a href="#services" data-ar="التدريب" data-en="Programs">التدريب</a>
       <a href="#calculator" data-ar="حاسبة السعرات" data-en="Calculator">حاسبة السعرات</a>
       <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
       <a href="#assessment" data-ar="التقييم" data-en="Assessment">التقييم</a>
       <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
-      <a href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener" style="color:var(--gold)" data-ar="دخول المشتركين" data-en="Client App">دخول المشتركين</a>
+      <a href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener noreferrer" style="color:var(--gold)" data-ar="دخول المشتركين" data-en="Client App">دخول المشتركين</a>
     </nav>
 
     <div class="top-controls">
       <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل الوضع">☀️</button>
-      <button type="button" class="icon-btn" id="langBtn" onclick="toggleLang()">EN</button>
+      <button type="button" class="icon-btn" id="langBtn" onclick="toggleLang()" aria-label="تبديل اللغة">EN</button>
       <button type="button" class="icon-btn" id="menuBtn" onclick="toggleMenu()" aria-label="القائمة">☰</button>
     </div>
 
@@ -532,8 +568,7 @@ footer a{color:var(--gold)}
       <a href="#assessment" onclick="closeMenu()" data-ar="استمارة التقييم" data-en="Quick Assessment">استمارة التقييم</a>
       <a href="#faq" onclick="closeMenu()" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
       <a href="#packages" onclick="closeMenu()" data-ar="الباقات والاشتراك" data-en="Packages">الباقات والاشتراك</a>
-      <a href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener" class="menu-highlight" onclick="closeMenu()" data-ar="📱 دخول المشتركين (التطبيق)" data-en="📱 Client App Login">📱 دخول المشتركين (التطبيق)</a>
-      <a href="https://filtarboy-sudo.github.io/filtar-fitness-app/FILTAR.apk" target="_blank" rel="noopener" onclick="closeMenu()" data-ar="⬇️ تحميل التطبيق (Android APK)" data-en="⬇️ Download Android APK">⬇️ تحميل التطبيق (Android APK)</a>
+      <a href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener noreferrer" class="menu-highlight" onclick="closeMenu()" data-ar="📱 فتح تطبيق المشتركين" data-en="📱 Open Client App">📱 فتح تطبيق المشتركين</a>
     </div>
   </div>
 </header>
@@ -550,8 +585,7 @@ footer a{color:var(--gold)}
       <div class="actions">
         <a class="btn" href="#assessment" data-ar="ابدأ تقييمك الآن" data-en="Start Assessment">ابدأ تقييمك الآن</a>
         <a class="btn btn-outline" href="#packages" data-ar="عرض الباقات" data-en="View Packages">عرض الباقات</a>
-        <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener" data-ar="📱 دخول المشتركين" data-en="📱 Client App">📱 دخول المشتركين</a>
-        <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/FILTAR.apk" target="_blank" rel="noopener" data-ar="⬇️ تحميل التطبيق (APK)" data-en="⬇️ Download APK">⬇️ تحميل التطبيق (APK)</a>
+        <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener noreferrer" data-ar="📱 فتح تطبيق المشتركين" data-en="📱 Open Client App">📱 فتح تطبيق المشتركين</a>
       </div>
     </div>
   </div>
@@ -579,8 +613,9 @@ footer a{color:var(--gold)}
       </div>
       <div class="about-frame">
         <img class="about-image"
-          src="https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/refs/heads/main/%E2%80%AAcoach.jpg"
-          alt="المدرب محمد عبدالقادر">
+          src="https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/%E2%80%AAcoach.jpg"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='coach.jpg';}"
+          alt="المدرب محمد عبدالقادر" loading="lazy">
       </div>
     </div>
   </div>
@@ -768,8 +803,8 @@ footer a{color:var(--gold)}
     <div class="sec-header-box">
       <div class="eyebrow">CALORIE & MACRO CALCULATOR</div>
       <h2 class="section-title" data-ar-html="حاسبة <span>السعرات والماكروز</span>" data-en-html="Calorie & <span>Macro Calculator</span>">حاسبة <span>السعرات والماكروز</span></h2>
-      <p class="section-desc" data-ar="أدخل بياناتك ليتم حساب احتياجك بدقة وإرساله للمدرب لتجهيز خطتك." data-en="Enter your details to calculate your exact needs and send them to the coach.">
-        أدخل بياناتك ليتم حساب احتياجك بدقة وإرساله للمدرب لتجهيز خطتك.
+      <p class="section-desc" data-ar="أدخل بياناتك لحساب تقدير أولي لاحتياجك وإرساله للمدرب لتجهيز خطتك المناسبة." data-en="Enter your details to get a preliminary estimate and send it to the coach.">
+        أدخل بياناتك لحساب تقدير أولي لاحتياجك وإرساله للمدرب لتجهيز خطتك المناسبة.
       </p>
     </div>
 
@@ -777,15 +812,15 @@ footer a{color:var(--gold)}
       <div class="form-grid">
         <div class="field">
           <label for="cWeight" data-ar="الوزن (كجم)" data-en="Weight (kg)">الوزن (كجم)</label>
-          <input type="number" id="cWeight" placeholder="75" value="75">
+          <input type="number" id="cWeight" min="30" max="250" placeholder="75" value="75">
         </div>
         <div class="field">
           <label for="cHeight" data-ar="الطول (سم)" data-en="Height (cm)">الطول (سم)</label>
-          <input type="number" id="cHeight" placeholder="175" value="175">
+          <input type="number" id="cHeight" min="120" max="230" placeholder="175" value="175">
         </div>
         <div class="field">
           <label for="cAge" data-ar="العمر" data-en="Age">العمر</label>
-          <input type="number" id="cAge" placeholder="25" value="25">
+          <input type="number" id="cAge" min="14" max="80" placeholder="25" value="25">
         </div>
         <div class="field">
           <label for="cGender" data-ar="الجنس" data-en="Gender">الجنس</label>
@@ -818,11 +853,17 @@ footer a{color:var(--gold)}
 
       <div class="calc-result" id="calcResult">
         <div class="calc-lock-card">
-          <strong style="display:block;color:var(--gold);font-size:17px;margin-bottom:6px" data-ar="تم حساب احتياجك بنجاح" data-en="Your calculation is ready">تم حساب احتياجك بنجاح</strong>
-          <p style="color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.8" data-ar="أرسل النتيجة للمدرب عبر واتساب الآن لتصلك سعراتك والماكروز مع الخطة المناسبة لهدفك." data-en="Send your result to the coach on WhatsApp to receive your calories, macros, and tailored plan.">
-            أرسل النتيجة للمدرب عبر واتساب الآن لتصلك سعراتك والماكروز مع الخطة المناسبة لهدفك.
+          <strong style="display:block;color:var(--gold);font-size:17px;margin-bottom:4px" data-ar="التقدير الأولي لاحتياجك اليومي" data-en="Preliminary Daily Estimate">التقدير الأولي لاحتياجك اليومي</strong>
+          <div class="calc-metrics">
+            <div class="calc-metric"><strong id="resKcal">0</strong><span data-ar="سعرة حرارية" data-en="Calories">سعرة حرارية</span></div>
+            <div class="calc-metric"><strong id="resProt">0g</strong><span data-ar="بروتين" data-en="Protein">بروتين</span></div>
+            <div class="calc-metric"><strong id="resCarb">0g</strong><span data-ar="كاربوهيدرات" data-en="Carbs">كاربوهيدرات</span></div>
+            <div class="calc-metric"><strong id="resFat">0g</strong><span data-ar="دهون" data-en="Fats">دهون</span></div>
+          </div>
+          <p class="calc-disclaimer" data-ar="ملاحظة: هذه النتائج تقديرات أولية تقريبية وليست وصفة طبية أو غذائية دقيقة. أرسلها للمدرب لتخصيص خطتك بدقة." data-en="Note: These numbers are preliminary estimates, not an exact medical or dietary prescription. Send them to the coach for a personalized plan.">
+            ملاحظة: هذه النتائج تقديرات أولية تقريبية وليست وصفة طبية أو غذائية دقيقة. أرسلها للمدرب لتخصيص خطتك بدقة.
           </p>
-          <a class="btn" id="calcWaBtn" href="#" target="_blank" rel="noopener" style="width:100%" data-ar="قم بإرسال النتيجة للمدرب عبر واتساب" data-en="Send Result to Coach via WhatsApp">قم بإرسال النتيجة للمدرب عبر واتساب</a>
+          <a class="btn" id="calcWaBtn" href="#" target="_blank" rel="noopener noreferrer" style="width:100%" data-ar="إرسال النتيجة للمدرب عبر واتساب" data-en="Send Result to Coach via WhatsApp">إرسال النتيجة للمدرب عبر واتساب</a>
         </div>
       </div>
     </div>
@@ -885,7 +926,7 @@ footer a{color:var(--gold)}
               مناسبة لتجربة برنامج التمارين والتغذية والمتابعة لمدة شهر كامل قبل الالتزام بباقة أطول.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D8%B4%D9%87%D8%B1%20(250%20%D8%B1.%D8%B3)" data-ar="اشترك الآن" data-en="Subscribe Now">
+          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D8%B4%D9%87%D8%B1%20(250%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
             اشترك الآن
           </a>
         </article>
@@ -903,7 +944,7 @@ footer a{color:var(--gold)}
               مثالية لمن يرغب في بدء رحلته الصحية وبناء عادات مستمرة بخطة متكاملة ودعم مستمر.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%A3%D8%B4%D9%87%D8%B1%20(500%20%D8%B1.%D8%B3)" data-ar="اشترك الآن" data-en="Subscribe Now">
+          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%A3%D8%B4%D9%87%D8%B1%20(500%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
             اشترك الآن
           </a>
         </article>
@@ -921,7 +962,7 @@ footer a{color:var(--gold)}
               الخيار الأفضل لتحقيق نتائج واضحة والحفاظ على الاستمرارية، مع متابعة تساعدك على الالتزام والوصول إلى هدفك.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%206%20%D8%A3%D8%B4%D9%87%D8%B1%20(1000%20%D8%B1.%D8%B3)" data-ar="اشترك الآن" data-en="Subscribe Now">
+          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%206%20%D8%A3%D8%B4%D9%87%D8%B1%20(1000%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
             اشترك الآن
           </a>
         </article>
@@ -939,7 +980,7 @@ footer a{color:var(--gold)}
               أفضل قيمة وأكثر توفيراً! مناسبة لمن يبحث عن تغيير حقيقي ومستدام في أسلوب حياته، مع برنامج متكامل ومتابعة طوال فترة الاشتراك.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9%20(1600%20%D8%B1.%D8%B3)" data-ar="اشترك الآن" data-en="Subscribe Now">
+          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9%20(1600%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
             اشترك الآن
           </a>
         </article>
@@ -962,7 +1003,7 @@ footer a{color:var(--gold)}
       <div class="form-grid">
         <div class="field">
           <label for="aName" data-ar="الاسم" data-en="Name">الاسم</label>
-          <input type="text" id="aName" placeholder="اكتب اسمك">
+          <input type="text" id="aName" placeholder="اكتب اسمك" data-ar-ph="اكتب اسمك" data-en-ph="Enter your name">
         </div>
         <div class="field">
           <label for="aGoal" data-ar="الهدف الرئيسي" data-en="Main Goal">الهدف الرئيسي</label>
@@ -984,7 +1025,7 @@ footer a{color:var(--gold)}
       </div>
       <div class="field" style="margin-top:12px">
         <label for="aNotes" data-ar="ملاحظات أو إصابات سابقة (اختياري)" data-en="Notes or Injuries (Optional)">ملاحظات أو إصابات سابقة (اختياري)</label>
-        <input type="text" id="aNotes" placeholder="مثال: أتمرن 4 أيام في الأسبوع">
+        <input type="text" id="aNotes" placeholder="مثال: أتمرن 4 أيام في الأسبوع" data-ar-ph="مثال: أتمرن 4 أيام في الأسبوع" data-en-ph="Example: I train 4 days a week">
       </div>
       <div style="margin-top:16px">
         <button type="button" class="btn" onclick="sendAssessment()" data-ar="إرسال التقييم عبر واتساب" data-en="Send Assessment via WhatsApp">إرسال التقييم عبر واتساب</button>
@@ -1065,14 +1106,11 @@ footer a{color:var(--gold)}
         يسعدني التواصل معك ومناقشة احتياجاتك التدريبية.
       </p>
       <div class="actions">
-        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8" data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">
+        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8" target="_blank" rel="noopener noreferrer" data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">
           تواصل عبر واتساب
         </a>
-        <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener" data-ar="📱 دخول المشتركين" data-en="📱 Client App">
-          📱 دخول المشتركين
-        </a>
-        <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/FILTAR.apk" target="_blank" rel="noopener" data-ar="⬇️ تحميل التطبيق (APK)" data-en="⬇️ Download APK">
-          ⬇️ تحميل التطبيق (APK)
+        <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener noreferrer" data-ar="📱 فتح تطبيق المشتركين" data-en="📱 Open Client App">
+          📱 فتح تطبيق المشتركين
         </a>
         <a class="btn btn-outline" href="mailto:Filtarboy@gmail.com">
           Filtarboy@gmail.com
@@ -1080,15 +1118,15 @@ footer a{color:var(--gold)}
       </div>
 
       <div class="social-links">
-        <a class="social-btn" href="https://www.instagram.com/filtar_fitness" target="_blank" rel="noopener">
+        <a class="social-btn" href="https://www.instagram.com/filtar_fitness" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
           Instagram
         </a>
-        <a class="social-btn" href="https://www.tiktok.com/@fbm77" target="_blank" rel="noopener">
+        <a class="social-btn" href="https://www.tiktok.com/@fbm77" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V8.99a6.33 6.33 0 0 0-.96-.08A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.69a8.18 8.18 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.12z"/></svg>
           TikTok
         </a>
-        <a class="social-btn" href="https://www.snapchat.com/add/filtarboy" target="_blank" rel="noopener">
+        <a class="social-btn" href="https://www.snapchat.com/add/filtarboy" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M12.2 2c2.9 0 5.3 2.1 5.5 5.1.1 1 .1 2.1.1 3.1.4.2.9.2 1.4.1.6-.1 1.1.3 1.1.9 0 .5-.4.9-.9 1.1-.6.2-1.2.4-1.5.8-.3.4-.1 1 .4 1.6.9 1.1 2.1 1.9 3.4 2.3.5.2.8.6.7 1.1-.1.5-.6.9-1.2 1-.9.2-1.7.4-2.1.8-.3.3-.4.8-.6 1.2-.2.5-.7.7-1.2.5-.8-.2-1.6-.4-2.4-.2-.9.2-1.7.8-2.7.8s-1.8-.6-2.7-.8c-.8-.2-1.6 0-2.4.2-.5.2-1 0-1.2-.5-.2-.4-.3-.9-.6-1.2-.4-.4-1.2-.6-2.1-.8-.6-.1-1.1-.5-1.2-1-.1-.5.2-.9.7-1.1 1.3-.4 2.5-1.2 3.4-2.3.5-.6.7-1.2.4-1.6-.3-.4-.9-.6-1.5-.8-.5-.2-.9-.6-.9-1.1 0-.6.5-1 1.1-.9.5.1 1 .1 1.4-.1 0-1 0-2.1.1-3.1C6.9 4.1 9.3 2 12.2 2z"/></svg>
           Snapchat
         </a>
@@ -1106,9 +1144,9 @@ footer a{color:var(--gold)}
     <br>Mohammed Abdelqader | Personal Fitness & Athletic Coach
     <br><a href="mailto:Filtarboy@gmail.com">Filtarboy@gmail.com</a>
     <div class="social-links" style="margin-top:12px">
-      <a class="social-btn" href="https://www.instagram.com/filtar_fitness" target="_blank" rel="noopener">Instagram</a>
-      <a class="social-btn" href="https://www.tiktok.com/@fbm77" target="_blank" rel="noopener">TikTok</a>
-      <a class="social-btn" href="https://www.snapchat.com/add/filtarboy" target="_blank" rel="noopener">Snapchat</a>
+      <a class="social-btn" href="https://www.instagram.com/filtar_fitness" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a class="social-btn" href="https://www.tiktok.com/@fbm77" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a class="social-btn" href="https://www.snapchat.com/add/filtarboy" target="_blank" rel="noopener noreferrer">Snapchat</a>
     </div>
     <div class="legal-links">
       <button type="button" onclick="openModal('privacyModal')" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</button>
@@ -1119,7 +1157,7 @@ footer a{color:var(--gold)}
 
 <div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this)closeModal('privacyModal')">
   <div class="modal-box">
-    <button type="button" class="modal-close" onclick="closeModal('privacyModal')">✕</button>
+    <button type="button" class="modal-close" onclick="closeModal('privacyModal')" aria-label="إغلاق">✕</button>
     <h3>سياسة الخصوصية — FILTAR FITNESS</h3>
     <h4>1. المعلومات التي نجمعها</h4>
     <p>نجمع فقط البيانات التي تقدمها طوعاً عند التواصل عبر واتساب أو البريد الإلكتروني (مثل الاسم، العمر، الوزن، الأهداف الرياضية، أو القياسات البدنية) لغرض تصميم ومتابعة برنامجك التدريبي.</p>
@@ -1134,7 +1172,7 @@ footer a{color:var(--gold)}
 
 <div class="modal-backdrop" id="termsModal" onclick="if(event.target===this)closeModal('termsModal')">
   <div class="modal-box">
-    <button type="button" class="modal-close" onclick="closeModal('termsModal')">✕</button>
+    <button type="button" class="modal-close" onclick="closeModal('termsModal')" aria-label="إغلاق">✕</button>
     <h3>الشروط والأحكام — FILTAR FITNESS</h3>
     <h4>1. طبيعة الخدمة</h4>
     <p>تقدم FILTAR FITNESS برامج تدريب رياضي، لياقة بدنية، وإعداد بدني وإرشادات غذائية عامة مخصصة لأهداف المتدرب، ولا تُعد بديلاً عن الاستشارة الطبية المتخصصة.</p>
@@ -1147,11 +1185,11 @@ footer a{color:var(--gold)}
   </div>
 </div>
 
-<a class="whatsapp" href="https://wa.me/966548836046"
-   target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">✆</a>
+<a class="whatsapp" href="https://wa.me/966548836046" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">✆</a>
 
 <script>
-let currentLang = 'ar';
+let currentLang = localStorage.getItem('filtar_site_lang') || 'ar';
+
 function toggleMenu(){
   const m = document.getElementById('shortcutsMenu');
   const b = document.getElementById('menuBtn');
@@ -1164,11 +1202,11 @@ function closeMenu(){
 }
 function toggleTheme(){
   document.body.classList.toggle('light');
-  document.getElementById('themeBtn').textContent =
-    document.body.classList.contains('light') ? '🌙' : '☀️';
+  const isLight = document.body.classList.contains('light');
+  localStorage.setItem('filtar_site_theme', isLight ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
 }
-function toggleLang(){
-  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+function applyLang(){
   document.documentElement.lang = currentLang;
   document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
   document.getElementById('langBtn').textContent = currentLang === 'ar' ? 'EN' : 'AR';
@@ -1178,43 +1216,77 @@ function toggleLang(){
   document.querySelectorAll('[data-ar-html]').forEach(el => {
     el.innerHTML = el.getAttribute('data-' + currentLang + '-html');
   });
+  document.querySelectorAll('[data-ar-ph]').forEach(el => {
+    el.placeholder = el.getAttribute('data-' + currentLang + '-ph');
+  });
+}
+function toggleLang(){
+  currentLang = currentLang === 'ar' ? 'en' : 'ar';
+  localStorage.setItem('filtar_site_lang', currentLang);
+  applyLang();
 }
 function calcMacros(){
-  const w = parseFloat(document.getElementById('cWeight').value) || 75;
-  const h = parseFloat(document.getElementById('cHeight').value) || 175;
-  const a = parseFloat(document.getElementById('cAge').value) || 25;
+  const w = Math.min(250, Math.max(30, parseFloat(document.getElementById('cWeight').value) || 75));
+  const h = Math.min(230, Math.max(120, parseFloat(document.getElementById('cHeight').value) || 175));
+  const a = Math.min(80, Math.max(14, parseFloat(document.getElementById('cAge').value) || 25));
   const g = document.getElementById('cGender').value;
   const act = parseFloat(document.getElementById('cActivity').value) || 1.55;
   const goalSelect = document.getElementById('cGoal');
   const goal = goalSelect.value;
   const goalText = goalSelect.options[goalSelect.selectedIndex].text;
 
-  let bmr = (10 * w) + (6.25 * h) - (5 * a) + (g === 'male' ? 5 : -161);
+  const bmr = (10 * w) + (6.25 * h) - (5 * a) + (g === 'male' ? 5 : -161);
   let tdee = Math.round(bmr * act);
-  if(goal === 'cut') tdee -= 450;
-  if(goal === 'bulk') tdee += 350;
+  if (goal === 'cut') tdee = Math.max(1200, tdee - 450);
+  if (goal === 'bulk') tdee += 350;
 
   const prot = Math.round(w * 2);
   const fat = Math.round((tdee * 0.25) / 9);
   const carb = Math.max(50, Math.round((tdee - (prot * 4) - (fat * 9)) / 4));
 
-  const msg = `مرحبا FILTAR FITNESS، نتيجة حاسبة السعرات:\nالسعرات: ${tdee} سعرة\nالبروتين: ${prot}g | الكارب: ${carb}g | الدهون: ${fat}g\nالوزن: ${w} كجم | الطول: ${h} سم | العمر: ${a}\nالهدف: ${goalText}`;
+  document.getElementById('resKcal').textContent = tdee;
+  document.getElementById('resProt').textContent = prot + 'g';
+  document.getElementById('resCarb').textContent = carb + 'g';
+  document.getElementById('resFat').textContent = fat + 'g';
+
+  const msg = currentLang === 'en'
+    ? `Hello FILTAR FITNESS, my Calorie Calculator estimate:\nCalories: ${tdee} kcal\nProtein: ${prot}g | Carbs: ${carb}g | Fats: ${fat}g\nWeight: ${w}kg | Height: ${h}cm | Age: ${a}\nGoal: ${goalText}`
+    : `مرحبا FILTAR FITNESS، نتيجة حاسبة السعرات (تقدير أولي):\nالسعرات: ${tdee} سعرة\nالبروتين: ${prot}g | الكارب: ${carb}g | الدهون: ${fat}g\nالوزن: ${w} كجم | الطول: ${h} سم | العمر: ${a}\nالهدف: ${goalText}`;
   document.getElementById('calcWaBtn').href = 'https://wa.me/966548836046?text=' + encodeURIComponent(msg);
   document.getElementById('calcResult').classList.add('show');
 }
 function sendAssessment(){
-  const name = document.getElementById('aName').value.trim() || 'متدرب جديد';
-  const goal = document.getElementById('aGoal').value;
-  const level = document.getElementById('aLevel').value;
-  const notes = document.getElementById('aNotes').value.trim() || 'لا توجد';
-  const msg = `مرحبا FILTAR FITNESS، أرغب في التقييم:\nالاسم: ${name}\nالهدف: ${goal}\nالمستوى: ${level}\nملاحظات: ${notes}`;
-  window.open('https://wa.me/966548836046?text=' + encodeURIComponent(msg), '_blank');
+  const name = document.getElementById('aName').value.trim() || (currentLang === 'en' ? 'New Client' : 'متدرب جديد');
+  const goalSel = document.getElementById('aGoal');
+  const levelSel = document.getElementById('aLevel');
+  const goal = goalSel.options[goalSel.selectedIndex].text;
+  const level = levelSel.options[levelSel.selectedIndex].text;
+  const notes = document.getElementById('aNotes').value.trim() || (currentLang === 'en' ? 'None' : 'لا توجد');
+  const msg = currentLang === 'en'
+    ? `Hello FILTAR FITNESS, I would like an assessment:\nName: ${name}\nGoal: ${goal}\nLevel: ${level}\nNotes: ${notes}`
+    : `مرحبا FILTAR FITNESS، أرغب في التقييم:\nالاسم: ${name}\nالهدف: ${goal}\nالمستوى: ${level}\nملاحظات: ${notes}`;
+  window["open"]('https://wa.me/966548836046?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
 }
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
-if ('serviceWorker' in navigator) {
-  navigator["serviceWorker"].register('sw.js');
-}
+
+document.addEventListener('contextmenu', (e) => {
+  if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+});
+document.addEventListener('dragstart', (e) => {
+  if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('filtar_site_theme') === 'light') {
+    document.body.classList.add('light');
+    document.getElementById('themeBtn').textContent = '🌙';
+  }
+  applyLang();
+  if ('serviceWorker' in navigator) {
+    navigator["serviceWorker"].register('sw.js').catch(() => {});
+  }
+});
 </script>
 
 </body>
