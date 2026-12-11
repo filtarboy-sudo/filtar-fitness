@@ -613,8 +613,8 @@ footer a{color:var(--gold)}
       </div>
       <div class="about-frame">
         <img class="about-image"
-          src="https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/%E2%80%AAcoach.jpg"
-          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='coach.jpg';}"
+          src="coach.jpg"
+          onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/%E2%80%AAcoach.jpg';}"
           alt="المدرب محمد عبدالقادر" loading="lazy">
       </div>
     </div>
@@ -1271,10 +1271,15 @@ function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 
 document.addEventListener('contextmenu', (e) => {
-  if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+  const tag = (e.target && e.target.tagName) ? e.target.tagName : '';
+  if (tag !== 'INPUT' && tag !== 'TEXTAREA') e.preventDefault();
+});
+document.addEventListener('copy', (e) => {
+  const tag = (e.target && e.target.tagName) ? e.target.tagName : '';
+  if (tag !== 'INPUT' && tag !== 'TEXTAREA') e.preventDefault();
 });
 document.addEventListener('dragstart', (e) => {
-  if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+  e.preventDefault();
 });
 
 window.addEventListener('DOMContentLoaded', () => {
