@@ -387,26 +387,80 @@ body.light .field input,body.light .field select{background:#f8f5ed}
   font-size:13px;font-weight:800;color:var(--gold);
 }
 
-.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
 .price-card{
+  position:relative;overflow:hidden;
   display:flex;flex-direction:column;justify-content:space-between;
-  padding:22px;background:var(--card);
-  border:1px solid var(--border);border-radius:18px;transition:.25s;
+  padding:24px 20px;
+  background:linear-gradient(160deg,#1a1812 0%,#0f0e0a 100%);
+  border:1px solid rgba(213,173,99,0.24);border-radius:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.35);
+  transition:transform .25s,border-color .25s,box-shadow .25s;
 }
-.price-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+body.light .price-card{background:linear-gradient(160deg,#ffffff 0%,#f9f5eb 100%);box-shadow:0 10px 26px rgba(0,0,0,0.06)}
+.price-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,0,0,0.45)}
+.price-card.price-popular{
+  border:2px solid var(--gold);
+  background:linear-gradient(160deg,#221e13 0%,#11100b 100%);
+  box-shadow:0 18px 42px rgba(213,173,99,0.18);
+}
+body.light .price-card.price-popular{background:linear-gradient(160deg,#fffdf7 0%,#f5ebd4 100%)}
+.price-card.price-vip{
+  border:2px solid var(--gold-light);
+  background:radial-gradient(circle at top right,rgba(242,216,159,0.16),transparent 58%),linear-gradient(160deg,#201a0e 0%,#080705 100%);
+  box-shadow:0 22px 48px rgba(213,173,99,0.26),inset 0 1px 0 rgba(242,216,159,0.35);
+}
+body.light .price-card.price-vip{
+  background:radial-gradient(circle at top right,rgba(213,173,99,0.22),transparent 58%),linear-gradient(160deg,#fffaf0 0%,#efe2c4 100%);
+}
+.price-top-badges{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .price-badge{
   display:inline-block;width:fit-content;padding:4px 12px;
   border-radius:999px;background:var(--gold-glow);color:var(--gold);
   border:1px solid var(--border);font-size:12px;font-weight:800;
 }
-.price-card h3{font-size:19px;margin:12px 0 6px}
-.price-now{font-size:28px;font-weight:900;color:var(--white);line-height:1.2}
+.price-ribbon{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 12px;
+  border-radius:999px;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 100%);
+  color:#15120b;font-size:11.5px;font-weight:900;
+  box-shadow:0 6px 14px rgba(213,173,99,0.28);
+}
+.price-ribbon-vip{
+  background:linear-gradient(135deg,#fff0c2 0%,#e2b966 55%,#b88a35 100%);
+  border:1px solid rgba(255,240,194,0.65);
+}
+.price-card h3{font-size:19px;margin:14px 0 6px;font-weight:900}
+.price-now{font-size:29px;font-weight:900;color:var(--white);line-height:1.2}
+.price-vip .price-now{color:var(--gold-light)}
+body.light .price-vip .price-now{color:var(--gold)}
 .price-now span{font-size:13px;color:var(--muted);font-weight:600}
 .price-old-row{display:flex;align-items:center;gap:10px;margin:6px 0 12px;min-height:24px}
 .price-old{color:var(--muted);text-decoration:line-through;font-size:14px}
 .discount-pill{padding:3px 10px;border-radius:999px;background:#b91c1c;color:#fff;font-size:12px;font-weight:800}
-.price-card p{color:var(--muted);font-size:13.5px;line-height:1.8;margin:0 0 16px}
-.price-card .btn{width:100%}
+.price-card p{color:var(--muted);font-size:13.5px;line-height:1.8;margin:0 0 18px}
+.price-card .btn{width:100%;min-height:46px}
+.price-vip .btn{
+  background:linear-gradient(135deg,#f7e3b5 0%,#d5ad63 55%,#b88b3a 100%);
+  box-shadow:0 10px 24px rgba(213,173,99,0.34);
+}
+.pricing-note{
+  margin:16px 0 0;padding:12px 16px;border-radius:14px;text-align:center;
+  background:var(--gold-glow);border:1px solid var(--border);
+  color:var(--gold);font-size:13.5px;font-weight:800;line-height:1.7;
+}
+.op-selected-pkg{
+  display:none;margin-bottom:14px;padding:10px 14px;border-radius:12px;
+  background:var(--gold-glow);border:1px solid var(--gold);
+  color:var(--gold-light);font-size:13.5px;font-weight:800;
+  align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+body.light .op-selected-pkg{color:var(--gold)}
+.op-selected-pkg.show{display:flex}
+.op-pkg-clear{
+  background:none;border:1px solid var(--border);border-radius:8px;
+  color:var(--muted);padding:4px 10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+}
+.op-pkg-clear:hover{border-color:var(--gold);color:var(--gold)}
 
 .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .step{
@@ -1039,7 +1093,9 @@ body.light .op-error{color:#b91c1c}
       <div class="pricing-grid">
         <article class="price-card">
           <div>
-            <span class="price-badge" data-ar="باقة تجريبية" data-en="Trial Package">باقة تجريبية</span>
+            <div class="price-top-badges">
+              <span class="price-badge" data-ar="باقة تجريبية" data-en="Trial Package">باقة تجريبية</span>
+            </div>
             <h3 data-ar="الباقة التجريبية (شهر)" data-en="1-Month Trial Plan">الباقة التجريبية (شهر)</h3>
             <div class="price-now">250 <span data-ar="ر.س / شهر" data-en="SAR / 1 mo">ر.س / شهر</span></div>
             <div class="price-old-row">
@@ -1049,32 +1105,37 @@ body.light .op-error{color:#b91c1c}
               مناسبة لتجربة برنامج التمارين والتغذية والمتابعة لمدة شهر كامل قبل الالتزام بباقة أطول.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966545716392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D8%B4%D9%87%D8%B1%20(250%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
-            اشترك الآن
+          <a class="btn btn-outline" href="#order-program" onclick="selectPackageOrder(this)" data-pkg-ar="الباقة التجريبية (شهر) — 250 ر.س" data-pkg-en="1-Month Trial Plan — 250 SAR" data-ar="اطلب هذه الباقة" data-en="Order This Package">
+            اطلب هذه الباقة
           </a>
         </article>
 
-        <article class="price-card">
+        <article class="price-card price-popular">
           <div>
-            <span class="price-badge" data-ar="التمارين والتغذية" data-en="Training & Nutrition">التمارين والتغذية</span>
+            <div class="price-top-badges">
+              <span class="price-badge" data-ar="التمارين والتغذية" data-en="Training & Nutrition">التمارين والتغذية</span>
+              <span class="price-ribbon" data-ar="★ الباقة المفضلة" data-en="★ Most Popular">★ الباقة المفضلة</span>
+            </div>
             <h3 data-ar="باقة 3 أشهر" data-en="3-Month Plan">باقة 3 أشهر</h3>
             <div class="price-now">500 <span data-ar="ر.س / 3 أشهر" data-en="SAR / 3 mo">ر.س / 3 أشهر</span></div>
             <div class="price-old-row">
               <span class="price-old">1,000 SAR</span>
               <span class="discount-pill">-50%</span>
             </div>
-            <p data-ar="مثالية لمن يرغب في بدء رحلته الصحية وبناء عادات مستمرة بخطة متكاملة ودعم مستمر." data-en="Ideal for starting your fitness journey and building lasting habits with full support.">
-              مثالية لمن يرغب في بدء رحلته الصحية وبناء عادات مستمرة بخطة متكاملة ودعم مستمر.
+            <p data-ar="الباقة المفضلة للجميع — مثالية لمن يرغب في بدء رحلته الصحية وبناء عادات مستمرة بخطة متكاملة ودعم مستمر." data-en="Everyone's favorite — ideal for starting your fitness journey and building lasting habits with full support.">
+              الباقة المفضلة للجميع — مثالية لمن يرغب في بدء رحلته الصحية وبناء عادات مستمرة بخطة متكاملة ودعم مستمر.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966545716392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%A3%D8%B4%D9%87%D8%B1%20(500%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
-            اشترك الآن
+          <a class="btn" href="#order-program" onclick="selectPackageOrder(this)" data-pkg-ar="باقة 3 أشهر — 500 ر.س" data-pkg-en="3-Month Plan — 500 SAR" data-ar="اطلب هذه الباقة" data-en="Order This Package">
+            اطلب هذه الباقة
           </a>
         </article>
 
-        <article class="price-card" style="border-color:var(--gold)">
+        <article class="price-card">
           <div>
-            <span class="price-badge" data-ar="التمارين والتغذية" data-en="Training & Nutrition">التمارين والتغذية</span>
+            <div class="price-top-badges">
+              <span class="price-badge" data-ar="التمارين والتغذية" data-en="Training & Nutrition">التمارين والتغذية</span>
+            </div>
             <h3 data-ar="باقة 6 أشهر" data-en="6-Month Plan">باقة 6 أشهر</h3>
             <div class="price-now">1,000 <span data-ar="ر.س / 6 أشهر" data-en="SAR / 6 mo">ر.س / 6 أشهر</span></div>
             <div class="price-old-row">
@@ -1085,14 +1146,17 @@ body.light .op-error{color:#b91c1c}
               الخيار الأفضل لتحقيق نتائج واضحة والحفاظ على الاستمرارية، مع متابعة تساعدك على الالتزام والوصول إلى هدفك.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966545716392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%206%20%D8%A3%D8%B4%D9%87%D8%B1%20(1000%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
-            اشترك الآن
+          <a class="btn btn-outline" href="#order-program" onclick="selectPackageOrder(this)" data-pkg-ar="باقة 6 أشهر — 1,000 ر.س" data-pkg-en="6-Month Plan — 1,000 SAR" data-ar="اطلب هذه الباقة" data-en="Order This Package">
+            اطلب هذه الباقة
           </a>
         </article>
 
-        <article class="price-card">
+        <article class="price-card price-vip">
           <div>
-            <span class="price-badge" data-ar="التمارين والتغذية" data-en="Training & Nutrition">التمارين والتغذية</span>
+            <div class="price-top-badges">
+              <span class="price-badge" data-ar="التمارين والتغذية" data-en="Training & Nutrition">التمارين والتغذية</span>
+              <span class="price-ribbon price-ribbon-vip" data-ar="👑 باقة VIP" data-en="👑 VIP Package">👑 باقة VIP</span>
+            </div>
             <h3 data-ar="الباقة السنوية" data-en="Annual Plan">الباقة السنوية</h3>
             <div class="price-now">1,600 <span data-ar="ر.س / 12 شهر" data-en="SAR / 12 mo">ر.س / 12 شهر</span></div>
             <div class="price-old-row">
@@ -1103,11 +1167,14 @@ body.light .op-error{color:#b91c1c}
               أفضل قيمة وأكثر توفيراً! مناسبة لمن يبحث عن تغيير حقيقي ومستدام في أسلوب حياته، مع برنامج متكامل ومتابعة طوال فترة الاشتراك.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966545716392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9%20(1600%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
-            اشترك الآن
+          <a class="btn" href="#order-program" onclick="selectPackageOrder(this)" data-pkg-ar="الباقة السنوية VIP — 1,600 ر.س" data-pkg-en="Annual VIP Plan — 1,600 SAR" data-ar="اطلب هذه الباقة" data-en="Order This Package">
+            اطلب هذه الباقة
           </a>
         </article>
       </div>
+      <p class="pricing-note" data-ar="ملاحظة: يتم تأكيد تفاصيل الاشتراك وتفعيل الباقة مباشرة مع المدرب بعد إرسال طلبك." data-en="Note: Subscription details and package activation are confirmed directly with the coach after submitting your request.">
+        ملاحظة: يتم تأكيد تفاصيل الاشتراك وتفعيل الباقة مباشرة مع المدرب بعد إرسال طلبك.
+      </p>
     </div>
   </div>
 </section>
@@ -1124,6 +1191,10 @@ body.light .op-error{color:#b91c1c}
 
     <div class="tool-box">
       <form id="orderProgramForm" onsubmit="event.preventDefault();submitOrderProgram();" novalidate>
+        <div class="op-selected-pkg" id="opSelectedPkgBox">
+          <span id="opSelectedPkgText"></span>
+          <button type="button" class="op-pkg-clear" onclick="clearSelectedPackage()" data-ar="إلغاء التحديد" data-en="Clear">إلغاء التحديد</button>
+        </div>
         <div class="form-grid">
           <div class="field">
             <label for="opName" data-ar="الاسم الكامل *" data-en="Full Name *">الاسم الكامل *</label>
@@ -1433,6 +1504,7 @@ function applyLang(){
   if (calcRes && calcRes.classList.contains('show')) {
     calcMacros();
   }
+  updateSelectedPkgBanner();
 }
 function toggleLang(){
   currentLang = currentLang === 'ar' ? 'en' : 'ar';
@@ -1470,6 +1542,33 @@ function calcMacros(){
   document.getElementById('calcResult').classList.add('show');
 }
 let pendingOrderWaUrl = '';
+let selectedPkgAr = '';
+let selectedPkgEn = '';
+
+function selectPackageOrder(el){
+  selectedPkgAr = el.getAttribute('data-pkg-ar') || '';
+  selectedPkgEn = el.getAttribute('data-pkg-en') || '';
+  updateSelectedPkgBanner();
+}
+function clearSelectedPackage(){
+  selectedPkgAr = '';
+  selectedPkgEn = '';
+  updateSelectedPkgBanner();
+}
+function updateSelectedPkgBanner(){
+  const box = document.getElementById('opSelectedPkgBox');
+  const txt = document.getElementById('opSelectedPkgText');
+  if (!box || !txt) return;
+  if (selectedPkgAr || selectedPkgEn) {
+    txt.textContent = currentLang === 'en'
+      ? 'Selected Package: ' + selectedPkgEn
+      : 'الباقة المختارة: ' + selectedPkgAr;
+    box.classList.add('show');
+  } else {
+    box.classList.remove('show');
+    txt.textContent = '';
+  }
+}
 
 function submitOrderProgram(){
   const errEl = document.getElementById('opError');
@@ -1508,9 +1607,12 @@ function submitOrderProgram(){
   if (!selectedService) return showErr('يرجى اختيار الخدمة المطلوبة.', 'Please select a requested service.', null);
 
   const goalsLine = selectedGoals.join(currentLang === 'en' ? ', ' : '، ');
+  const pkgLine = currentLang === 'en'
+    ? (selectedPkgEn ? `\nPackage: ${selectedPkgEn}` : '')
+    : (selectedPkgAr ? `\nالباقة المختارة: ${selectedPkgAr}` : '');
   const msg = currentLang === 'en'
-    ? `Hello FILTAR FITNESS, New Program Order:\nName: ${name}\nAge: ${ageVal} | Gender: ${genderText}\nWeight: ${weightVal} kg | Height: ${heightVal} cm\nExperience Level: ${levelText}\nGoals: ${goalsLine}\nService: ${selectedService}\nNotes: ${notes || 'None'}`
-    : `مرحبا FILTAR FITNESS، طلب برنامج جديد:\nالاسم الكامل: ${name}\nالعمر: ${ageVal} | الجنس: ${genderText}\nالوزن: ${weightVal} كجم | الطول: ${heightVal} سم\nمستوى الخبرة: ${levelText}\nالأهداف الرياضية: ${goalsLine}\nالخدمة المطلوبة: ${selectedService}\nملاحظات إضافية: ${notes || 'لا توجد'}`;
+    ? `Hello FILTAR FITNESS, New Program Order:${pkgLine}\nName: ${name}\nAge: ${ageVal} | Gender: ${genderText}\nWeight: ${weightVal} kg | Height: ${heightVal} cm\nExperience Level: ${levelText}\nGoals: ${goalsLine}\nService: ${selectedService}\nNotes: ${notes || 'None'}`
+    : `مرحبا FILTAR FITNESS، طلب برنامج جديد:${pkgLine}\nالاسم الكامل: ${name}\nالعمر: ${ageVal} | الجنس: ${genderText}\nالوزن: ${weightVal} كجم | الطول: ${heightVal} سم\nمستوى الخبرة: ${levelText}\nالأهداف الرياضية: ${goalsLine}\nالخدمة المطلوبة: ${selectedService}\nملاحظات إضافية: ${notes || 'لا توجد'}`;
 
   pendingOrderWaUrl = 'https://wa.me/966545716392?text=' + encodeURIComponent(msg);
   document.getElementById('opConfirmSummary').textContent = msg;
