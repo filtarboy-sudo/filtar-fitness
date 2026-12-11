@@ -537,6 +537,59 @@ footer a{color:var(--gold)}
   display:block;text-align:center;font-size:11px;
   color:var(--muted);padding:2px 8px 4px;line-height:1.5;
 }
+.op-group{margin-top:18px}
+.op-group-label{
+  display:block;font-size:13.5px;font-weight:800;color:var(--gold);margin-bottom:8px;
+}
+.op-chips{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.op-chip{
+  position:relative;display:flex;align-items:center;gap:8px;
+  padding:11px 13px;border-radius:12px;cursor:pointer;
+  background:var(--panel);border:1px solid var(--border);
+  font-size:13px;font-weight:700;color:var(--white);
+  transition:border-color .2s,background .2s,transform .15s;
+}
+body.light .op-chip{background:#f8f5ed}
+.op-chip:hover{border-color:var(--gold)}
+.op-chip input{
+  accent-color:var(--gold);width:16px;height:16px;margin:0;cursor:pointer;flex-shrink:0;
+}
+.op-chip:has(input:checked){
+  border-color:var(--gold);background:var(--gold-glow);color:var(--gold-light);
+}
+body.light .op-chip:has(input:checked){color:var(--gold)}
+.field textarea{
+  width:100%;min-height:86px;padding:11px 13px;border-radius:10px;
+  border:1px solid var(--border);background:var(--panel);
+  color:var(--white);font-family:inherit;font-size:14px;outline:none;resize:vertical;
+}
+body.light .field textarea{background:#f8f5ed}
+.field textarea:focus{border-color:var(--gold)}
+.op-privacy-note{
+  margin-top:14px;padding:11px 14px;border-radius:12px;
+  background:var(--gold-glow);border:1px solid var(--border);
+  color:var(--muted);font-size:12.5px;line-height:1.75;
+}
+.op-error{
+  display:none;margin-top:12px;padding:10px 14px;border-radius:10px;
+  background:rgba(224,82,82,0.14);border:1px solid rgba(224,82,82,0.5);
+  color:#f28b8b;font-size:13px;font-weight:700;
+}
+body.light .op-error{color:#b91c1c}
+.op-error.show{display:block}
+.op-summary-box{
+  padding:14px;border-radius:12px;background:var(--card-flat);
+  border:1px solid var(--border);margin:12px 0;
+  font-size:13.5px;line-height:1.85;color:var(--white);white-space:pre-line;
+}
+.op-modal-actions{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;
+}
+.op-modal-actions .btn{flex:1 1 180px}
+@media(max-width:800px){.op-chips{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.op-chips{grid-template-columns:1fr}}
 .mockup-badge{
   display:inline-block;margin-bottom:8px;padding:3px 10px;
   border-radius:999px;background:var(--gold-glow);
@@ -588,6 +641,7 @@ footer a{color:var(--gold)}
       <a href="#services" data-ar="التدريب" data-en="Programs">التدريب</a>
       <a href="#calculator" data-ar="حاسبة السعرات" data-en="Calculator">حاسبة السعرات</a>
       <a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a>
+      <a href="#order-program" data-ar="اطلب برنامجك" data-en="Order Plan">اطلب برنامجك</a>
       <a href="#assessment" data-ar="التقييم" data-en="Assessment">التقييم</a>
       <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
       <a href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener noreferrer" style="color:var(--gold)" data-ar="دخول المشتركين" data-en="Client App">دخول المشتركين</a>
@@ -606,6 +660,7 @@ footer a{color:var(--gold)}
       <a href="#tracking" onclick="closeMenu()" data-ar="نظام المتابعة" data-en="Tracking System">نظام المتابعة</a>
       <a href="#calculator" onclick="closeMenu()" data-ar="حاسبة السعرات" data-en="Calorie Calculator">حاسبة السعرات</a>
       <a href="#results" onclick="closeMenu()" data-ar="نماذج المتابعة" data-en="Program Examples">نماذج المتابعة</a>
+      <a href="#order-program" onclick="closeMenu()" data-ar="اطلب برنامجك الآن" data-en="Order Your Program">اطلب برنامجك الآن</a>
       <a href="#assessment" onclick="closeMenu()" data-ar="استمارة التقييم" data-en="Quick Assessment">استمارة التقييم</a>
       <a href="#faq" onclick="closeMenu()" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
       <a href="#packages" onclick="closeMenu()" data-ar="الباقات والاشتراك" data-en="Packages">الباقات والاشتراك</a>
@@ -625,7 +680,8 @@ footer a{color:var(--gold)}
         تدريب مبني على العلم والانضباط، بخطة واضحة تبدأ من هدفك وتواكب تطورك.
       </p>
       <div class="actions">
-        <a class="btn" href="#assessment" data-ar="ابدأ تقييمك الآن" data-en="Start Assessment">ابدأ تقييمك الآن</a>
+        <a class="btn" href="#order-program" data-ar="اطلب برنامجك الآن" data-en="Order Your Program">اطلب برنامجك الآن</a>
+        <a class="btn btn-outline" href="#assessment" data-ar="ابدأ تقييمك الآن" data-en="Start Assessment">ابدأ تقييمك الآن</a>
         <a class="btn btn-outline" href="#packages" data-ar="عرض الباقات" data-en="View Packages">عرض الباقات</a>
         <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener noreferrer" data-ar="📱 فتح تطبيق المشتركين" data-en="📱 Open Client App">📱 فتح تطبيق المشتركين</a>
       </div>
@@ -1038,6 +1094,119 @@ footer a{color:var(--gold)}
   </div>
 </section>
 
+<section id="order-program">
+  <div class="container">
+    <div class="sec-header-box">
+      <div class="eyebrow">CUSTOM COACHING REQUEST</div>
+      <h2 class="section-title" data-ar-html="اطلب <span>برنامجك الآن</span>" data-en-html="Order Your <span>Program Now</span>">اطلب <span>برنامجك الآن</span></h2>
+      <p class="section-desc" data-ar="املأ بياناتك واختر أهدافك والخدمة المناسبة لإرسال طلب اشتراك منظم للمدرب عبر واتساب." data-en="Fill in your details, choose your goals and preferred service, and send an organized request to the coach via WhatsApp.">
+        املأ بياناتك واختر أهدافك والخدمة المناسبة لإرسال طلب اشتراك منظم للمدرب عبر واتساب.
+      </p>
+    </div>
+
+    <div class="tool-box">
+      <form id="orderProgramForm" onsubmit="event.preventDefault();submitOrderProgram();" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="opName" data-ar="الاسم الكامل *" data-en="Full Name *">الاسم الكامل *</label>
+            <input type="text" id="opName" required placeholder="اكتب اسمك الكامل" data-ar-ph="اكتب اسمك الكامل" data-en-ph="Enter your full name">
+          </div>
+          <div class="field">
+            <label for="opAge" data-ar="العمر *" data-en="Age *">العمر *</label>
+            <input type="number" id="opAge" min="12" max="90" required placeholder="25" data-ar-ph="مثال: 25" data-en-ph="e.g. 25">
+          </div>
+          <div class="field">
+            <label for="opGender" data-ar="الجنس *" data-en="Gender *">الجنس *</label>
+            <select id="opGender">
+              <option value="male" data-ar="ذكر" data-en="Male">ذكر</option>
+              <option value="female" data-ar="أنثى" data-en="Female">أنثى</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="opWeight" data-ar="الوزن (كجم) *" data-en="Weight (kg) *">الوزن (كجم) *</label>
+            <input type="number" id="opWeight" min="30" max="250" required placeholder="75" data-ar-ph="مثال: 75" data-en-ph="e.g. 75">
+          </div>
+          <div class="field">
+            <label for="opHeight" data-ar="الطول (سم) *" data-en="Height (cm) *">الطول (سم) *</label>
+            <input type="number" id="opHeight" min="110" max="230" required placeholder="175" data-ar-ph="مثال: 175" data-en-ph="e.g. 175">
+          </div>
+          <div class="field">
+            <label for="opLevel" data-ar="مستوى الخبرة *" data-en="Experience Level *">مستوى الخبرة *</label>
+            <select id="opLevel">
+              <option value="beginner" data-ar="مبتدئ" data-en="Beginner">مبتدئ</option>
+              <option value="intermediate" data-ar="متوسط" data-en="Intermediate">متوسط</option>
+              <option value="advanced" data-ar="متقدم" data-en="Advanced">متقدم</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="op-group">
+          <span class="op-group-label" data-ar="الهدف الرياضي (يمكنك اختيار هدف أو أكثر) *" data-en="Sports Goal (select one or more) *">الهدف الرياضي (يمكنك اختيار هدف أو أكثر) *</span>
+          <div class="op-chips" id="opGoalsGroup">
+            <label class="op-chip">
+              <input type="checkbox" name="opGoal" value="muscle">
+              <span data-ar="بناء العضلات" data-en="Muscle Building">بناء العضلات</span>
+            </label>
+            <label class="op-chip">
+              <input type="checkbox" name="opGoal" value="fatloss">
+              <span data-ar="خسارة الدهون" data-en="Fat Loss">خسارة الدهون</span>
+            </label>
+            <label class="op-chip">
+              <input type="checkbox" name="opGoal" value="fitness">
+              <span data-ar="تحسين اللياقة البدنية" data-en="Improve Physical Fitness">تحسين اللياقة البدنية</span>
+            </label>
+            <label class="op-chip">
+              <input type="checkbox" name="opGoal" value="strength">
+              <span data-ar="زيادة القوة والتحمل" data-en="Increase Strength & Endurance">زيادة القوة والتحمل</span>
+            </label>
+            <label class="op-chip">
+              <input type="checkbox" name="opGoal" value="football">
+              <span data-ar="الإعداد البدني للاعبي كرة القدم" data-en="Football Physical Conditioning">الإعداد البدني للاعبي كرة القدم</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="op-group">
+          <span class="op-group-label" data-ar="الخدمة المطلوبة *" data-en="Requested Service *">الخدمة المطلوبة *</span>
+          <div class="op-chips" id="opServiceGroup">
+            <label class="op-chip">
+              <input type="radio" name="opService" value="pt" checked>
+              <span data-ar="تدريب شخصي" data-en="Personal Training">تدريب شخصي</span>
+            </label>
+            <label class="op-chip">
+              <input type="radio" name="opService" value="workout">
+              <span data-ar="برنامج تدريبي" data-en="Training Program">برنامج تدريبي</span>
+            </label>
+            <label class="op-chip">
+              <input type="radio" name="opService" value="nutrition">
+              <span data-ar="برنامج غذائي" data-en="Nutrition Program">برنامج غذائي</span>
+            </label>
+            <label class="op-chip">
+              <input type="radio" name="opService" value="coaching">
+              <span data-ar="متابعة تدريب وتغذية" data-en="Training & Nutrition Coaching">متابعة تدريب وتغذية</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:16px">
+          <label for="opNotes" data-ar="معلومات إضافية أو استفسار (اختياري)" data-en="Additional Details or Inquiry (Optional)">معلومات إضافية أو استفسار (اختياري)</label>
+          <textarea id="opNotes" placeholder="اكتب تفاصيل هدفك، جدولك المتاح، أو أي استفسار..." data-ar-ph="اكتب تفاصيل هدفك، جدولك المتاح، أو أي استفسار..." data-en-ph="Write details about your goal, available schedule, or any questions..."></textarea>
+        </div>
+
+        <div class="op-privacy-note" data-ar="تنبيه الخصوصية: عند تأكيد الطلب، سيتم إرسال البيانات التي أدخلتها إلى خدمة واتساب الخارجية للتواصل مع المدرب، وإرسال الطلب لا يعني تأكيد الاشتراك تلقائياً." data-en="Privacy Notice: Upon confirming your request, your entered details will be sent to WhatsApp (an external service) to reach the coach. Submitting this request does not automatically confirm a subscription.">
+          تنبيه الخصوصية: عند تأكيد الطلب، سيتم إرسال البيانات التي أدخلتها إلى خدمة واتساب الخارجية للتواصل مع المدرب، وإرسال الطلب لا يعني تأكيد الاشتراك تلقائياً.
+        </div>
+
+        <div class="op-error" id="opError" role="alert"></div>
+
+        <div style="margin-top:16px">
+          <button type="submit" class="btn" data-ar="إرسال طلب الاشتراك" data-en="Submit Subscription Request">إرسال طلب الاشتراك</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section id="assessment">
   <div class="container">
     <div class="sec-header-box">
@@ -1205,6 +1374,19 @@ footer a{color:var(--gold)}
   </div>
 </footer>
 
+<div class="modal-backdrop" id="opConfirmModal" onclick="if(event.target===this)closeModal('opConfirmModal')">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeModal('opConfirmModal')" aria-label="إغلاق">✕</button>
+    <h3 data-ar="تأكيد إرسال طلب البرنامج" data-en="Confirm Program Request">تأكيد إرسال طلب البرنامج</h3>
+    <p data-ar="راجع ملخص بياناتك قبل الانتقال إلى واتساب. إرسال الطلب لا يعني تأكيد الاشتراك تلقائياً." data-en="Review your details before opening WhatsApp. Submitting does not automatically confirm a subscription.">راجع ملخص بياناتك قبل الانتقال إلى واتساب. إرسال الطلب لا يعني تأكيد الاشتراك تلقائياً.</p>
+    <div class="op-summary-box" id="opConfirmSummary"></div>
+    <div class="op-modal-actions">
+      <button type="button" class="btn" id="opConfirmGoBtn" onclick="confirmOrderWhatsApp()" data-ar="تأكيد والانتقال إلى واتساب" data-en="Confirm & Open WhatsApp">تأكيد والانتقال إلى واتساب</button>
+      <button type="button" class="btn btn-outline" onclick="closeModal('opConfirmModal')" data-ar="تعديل البيانات" data-en="Edit Details">تعديل البيانات</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="privacyModal" onclick="if(event.target===this)closeModal('privacyModal')">
   <div class="modal-box">
     <button type="button" class="modal-close" onclick="closeModal('privacyModal')" aria-label="إغلاق">✕</button>
@@ -1325,6 +1507,61 @@ function sendAssessment(){
     : `مرحبا FILTAR FITNESS، أرغب في التقييم:\nالاسم: ${name}\nالهدف: ${goal}\nالمستوى: ${level}\nملاحظات: ${notes}`;
   window["open"]('https://wa.me/966545716392?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
 }
+let pendingOrderWaUrl = '';
+
+function submitOrderProgram(){
+  const errEl = document.getElementById('opError');
+  errEl.classList.remove('show');
+  errEl.textContent = '';
+
+  const name = document.getElementById('opName').value.trim();
+  const ageVal = parseFloat(document.getElementById('opAge').value);
+  const weightVal = parseFloat(document.getElementById('opWeight').value);
+  const heightVal = parseFloat(document.getElementById('opHeight').value);
+
+  const genderSel = document.getElementById('opGender');
+  const genderText = genderSel.options[genderSel.selectedIndex].text;
+  const levelSel = document.getElementById('opLevel');
+  const levelText = levelSel.options[levelSel.selectedIndex].text;
+
+  const selectedGoals = Array.from(document.querySelectorAll('input[name="opGoal"]:checked'))
+    .map(cb => cb.parentElement.querySelector('span').textContent.trim());
+  const selectedServiceInput = document.querySelector('input[name="opService"]:checked');
+  const selectedService = selectedServiceInput
+    ? selectedServiceInput.parentElement.querySelector('span').textContent.trim()
+    : '';
+  const notes = document.getElementById('opNotes').value.trim();
+
+  const showErr = (arMsg, enMsg, focusId) => {
+    errEl.textContent = currentLang === 'en' ? enMsg : arMsg;
+    errEl.classList.add('show');
+    if (focusId) document.getElementById(focusId).focus();
+  };
+
+  if (!name) return showErr('يرجى إدخال الاسم الكامل.', 'Please enter your full name.', 'opName');
+  if (!Number.isFinite(ageVal) || ageVal < 12 || ageVal > 90) return showErr('يرجى إدخال عمر صحيح (12 إلى 90).', 'Please enter a valid age (12 to 90).', 'opAge');
+  if (!Number.isFinite(weightVal) || weightVal < 30 || weightVal > 250) return showErr('يرجى إدخال وزن صحيح بالكيلوغرام (30 إلى 250).', 'Please enter a valid weight in kg (30 to 250).', 'opWeight');
+  if (!Number.isFinite(heightVal) || heightVal < 110 || heightVal > 230) return showErr('يرجى إدخال طول صحيح بالسنتيمتر (110 إلى 230).', 'Please enter a valid height in cm (110 to 230).', 'opHeight');
+  if (selectedGoals.length === 0) return showErr('يرجى اختيار هدف رياضي واحد على الأقل.', 'Please select at least one sports goal.', null);
+  if (!selectedService) return showErr('يرجى اختيار الخدمة المطلوبة.', 'Please select a requested service.', null);
+
+  const goalsLine = selectedGoals.join(currentLang === 'en' ? ', ' : '، ');
+  const msg = currentLang === 'en'
+    ? `Hello FILTAR FITNESS, New Program Order:\nName: ${name}\nAge: ${ageVal} | Gender: ${genderText}\nWeight: ${weightVal} kg | Height: ${heightVal} cm\nExperience Level: ${levelText}\nGoals: ${goalsLine}\nService: ${selectedService}\nNotes: ${notes || 'None'}`
+    : `مرحبا FILTAR FITNESS، طلب برنامج جديد:\nالاسم الكامل: ${name}\nالعمر: ${ageVal} | الجنس: ${genderText}\nالوزن: ${weightVal} كجم | الطول: ${heightVal} سم\nمستوى الخبرة: ${levelText}\nالأهداف الرياضية: ${goalsLine}\nالخدمة المطلوبة: ${selectedService}\nملاحظات إضافية: ${notes || 'لا توجد'}`;
+
+  pendingOrderWaUrl = 'https://wa.me/966545716392?text=' + encodeURIComponent(msg);
+  document.getElementById('opConfirmSummary').textContent = msg;
+  openModal('opConfirmModal');
+}
+
+function confirmOrderWhatsApp(){
+  if (!pendingOrderWaUrl) return;
+  const url = pendingOrderWaUrl;
+  closeModal('opConfirmModal');
+  window["open"](url, '_blank', 'noopener,noreferrer');
+}
+
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 
