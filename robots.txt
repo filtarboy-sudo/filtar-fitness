@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://filtarboy-sudo.github.io/filtar-fitness/sitemap.xml
