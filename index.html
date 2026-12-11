@@ -39,7 +39,7 @@
   "image": "https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/logo.png.png",
   "description": "تدريب كمال الأجسام واللياقة البدنية والإعداد البدني للاعبي كرة القدم في الخرج، المملكة العربية السعودية.",
   "email": "Filtarboy@gmail.com",
-  "telephone": "+966548836046",
+  "telephone": "+966545716392",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Al-Kharj",
@@ -465,7 +465,7 @@ body.light .field input,body.light .field select{background:#f8f5ed}
 footer .social-btn{background:var(--panel);color:var(--white)}
 
 footer{
-  padding:26px 0;text-align:center;
+  padding:26px 0 84px;text-align:center;
   border-top:1px solid var(--border);
   color:var(--muted);font-size:13px;line-height:1.9;
 }
@@ -498,11 +498,50 @@ footer a{color:var(--gold)}
 }
 .whatsapp{
   position:fixed;bottom:18px;left:18px;
-  z-index:20;width:52px;height:52px;
+  z-index:25;height:48px;padding:0 16px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#1b1a14 0%,#0b0b09 100%);
+  border:1.5px solid var(--gold);
+  color:var(--gold);font-size:13px;font-weight:900;
+  box-shadow:0 10px 28px rgba(0,0,0,0.55),0 0 0 1px rgba(213,173,99,0.12);
+  transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.whatsapp:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold) 100%);
+  color:#15120b;
+  box-shadow:0 14px 32px rgba(213,173,99,0.32);
+}
+.whatsapp svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+.back-to-top{
+  position:fixed;bottom:18px;right:18px;
+  z-index:25;width:46px;height:46px;
   display:grid;place-items:center;
-  border-radius:50%;background:#25d366;
-  color:white;font-size:22px;
-  box-shadow:0 5px 22px rgba(0,0,0,0.5);
+  border-radius:50%;
+  background:rgba(19,18,14,0.92);
+  border:1.5px solid var(--gold);
+  color:var(--gold);font-size:20px;font-weight:900;
+  cursor:pointer;
+  box-shadow:0 10px 26px rgba(0,0,0,0.5);
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,background .2s,color .2s;
+}
+.back-to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.back-to-top:hover{background:var(--gold);color:#15120b}
+.app-entry-note{
+  margin:10px 0 0;font-size:12.5px;font-weight:700;
+  color:var(--gold);line-height:1.6;
+}
+.menu-subnote{
+  display:block;text-align:center;font-size:11px;
+  color:var(--muted);padding:2px 8px 4px;line-height:1.5;
+}
+.mockup-badge{
+  display:inline-block;margin-bottom:8px;padding:3px 10px;
+  border-radius:999px;background:var(--gold-glow);
+  border:1px solid var(--border);color:var(--gold);
+  font-size:10.5px;font-weight:800;
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -529,6 +568,8 @@ footer a{color:var(--gold)}
   .logo{font-size:17px}
   .logo img{height:42px;width:42px}
   .hero-box .actions .btn,.contact-box .actions .btn{flex:1 1 100%}
+  .whatsapp{width:46px;height:46px;padding:0;border-radius:50%}
+  .whatsapp span{display:none}
 }
 </style>
 </head>
@@ -569,6 +610,7 @@ footer a{color:var(--gold)}
       <a href="#faq" onclick="closeMenu()" data-ar="الأسئلة الشائعة" data-en="FAQ">الأسئلة الشائعة</a>
       <a href="#packages" onclick="closeMenu()" data-ar="الباقات والاشتراك" data-en="Packages">الباقات والاشتراك</a>
       <a href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener noreferrer" class="menu-highlight" onclick="closeMenu()" data-ar="📱 فتح تطبيق المشتركين" data-en="📱 Open Client App">📱 فتح تطبيق المشتركين</a>
+      <span class="menu-subnote" data-ar="أنشئ حسابك وانتظر موافقة المدرب" data-en="Create your account and wait for coach approval">أنشئ حسابك وانتظر موافقة المدرب</span>
     </div>
   </div>
 </header>
@@ -587,6 +629,7 @@ footer a{color:var(--gold)}
         <a class="btn btn-outline" href="#packages" data-ar="عرض الباقات" data-en="View Packages">عرض الباقات</a>
         <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener noreferrer" data-ar="📱 فتح تطبيق المشتركين" data-en="📱 Open Client App">📱 فتح تطبيق المشتركين</a>
       </div>
+      <p class="app-entry-note" data-ar="دخول المشتركين: أنشئ حسابك وانتظر موافقة المدرب" data-en="Client App: Create your account and wait for coach approval">دخول المشتركين: أنشئ حسابك وانتظر موافقة المدرب</p>
     </div>
   </div>
 </section>
@@ -717,6 +760,7 @@ footer a{color:var(--gold)}
             <span data-ar="النظام الغذائي" data-en="Nutrition">النظام الغذائي</span>
           </div>
           <div class="phone-body">
+            <div class="mockup-badge" data-ar="نموذج توضيحي" data-en="Illustrative Example">نموذج توضيحي</div>
             <div class="macro-row">
               <div class="macro-box"><span class="macro-ico">🔥</span><strong>480</strong><span data-ar="سعرة" data-en="Kcal">سعرة</span></div>
               <div class="macro-box"><span class="macro-ico">🥩</span><strong>42g</strong><span data-ar="بروتين" data-en="Protein">بروتين</span></div>
@@ -742,6 +786,7 @@ footer a{color:var(--gold)}
             <span data-ar="الأسبوع 3" data-en="Week 3">الأسبوع 3</span>
           </div>
           <div class="phone-body">
+            <div class="mockup-badge" data-ar="نموذج توضيحي" data-en="Illustrative Example">نموذج توضيحي</div>
             <div class="progress-banner">
               <div>
                 <strong style="display:block;font-size:13px" data-ar="التقدم نحو هدفك" data-en="Goal Progress">التقدم نحو هدفك</strong>
@@ -768,6 +813,7 @@ footer a{color:var(--gold)}
             <span data-ar="اليوم 3" data-en="Day 3">اليوم 3</span>
           </div>
           <div class="phone-body">
+            <div class="mockup-badge" data-ar="نموذج توضيحي" data-en="Illustrative Example">نموذج توضيحي</div>
             <div class="days-row">
               <div class="day-pill">س</div>
               <div class="day-pill">أ</div>
@@ -929,7 +975,7 @@ footer a{color:var(--gold)}
               مناسبة لتجربة برنامج التمارين والتغذية والمتابعة لمدة شهر كامل قبل الالتزام بباقة أطول.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D8%B4%D9%87%D8%B1%20(250%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
+          <a class="btn" href="https://wa.me/966545716392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D8%B4%D9%87%D8%B1%20(250%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
             اشترك الآن
           </a>
         </article>
@@ -947,7 +993,7 @@ footer a{color:var(--gold)}
               مثالية لمن يرغب في بدء رحلته الصحية وبناء عادات مستمرة بخطة متكاملة ودعم مستمر.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%A3%D8%B4%D9%87%D8%B1%20(500%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
+          <a class="btn" href="https://wa.me/966545716392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%203%20%D8%A3%D8%B4%D9%87%D8%B1%20(500%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
             اشترك الآن
           </a>
         </article>
@@ -965,7 +1011,7 @@ footer a{color:var(--gold)}
               الخيار الأفضل لتحقيق نتائج واضحة والحفاظ على الاستمرارية، مع متابعة تساعدك على الالتزام والوصول إلى هدفك.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%206%20%D8%A3%D8%B4%D9%87%D8%B1%20(1000%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
+          <a class="btn" href="https://wa.me/966545716392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A8%D8%A7%D9%82%D8%A9%206%20%D8%A3%D8%B4%D9%87%D8%B1%20(1000%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
             اشترك الآن
           </a>
         </article>
@@ -983,7 +1029,7 @@ footer a{color:var(--gold)}
               أفضل قيمة وأكثر توفيراً! مناسبة لمن يبحث عن تغيير حقيقي ومستدام في أسلوب حياته، مع برنامج متكامل ومتابعة طوال فترة الاشتراك.
             </p>
           </div>
-          <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9%20(1600%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
+          <a class="btn" href="https://wa.me/966545716392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B3%D9%86%D9%88%D9%8A%D8%A9%20(1600%20%D8%B1.%D8%B3)" target="_blank" rel="noopener noreferrer" data-ar="اشترك الآن" data-en="Subscribe Now">
             اشترك الآن
           </a>
         </article>
@@ -1109,7 +1155,7 @@ footer a{color:var(--gold)}
         يسعدني التواصل معك ومناقشة احتياجاتك التدريبية.
       </p>
       <div class="actions">
-        <a class="btn" href="https://wa.me/966548836046?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8" target="_blank" rel="noopener noreferrer" data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">
+        <a class="btn" href="https://wa.me/966545716392?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20FILTAR%20FITNESS%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A8%D8%AF%D8%A1%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8" target="_blank" rel="noopener noreferrer" data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">
           تواصل عبر واتساب
         </a>
         <a class="btn btn-outline" href="https://filtarboy-sudo.github.io/filtar-fitness-app/" target="_blank" rel="noopener noreferrer" data-ar="📱 فتح تطبيق المشتركين" data-en="📱 Open Client App">
@@ -1119,6 +1165,7 @@ footer a{color:var(--gold)}
           Filtarboy@gmail.com
         </a>
       </div>
+      <p class="app-entry-note" data-ar="دخول المشتركين: أنشئ حسابك وانتظر موافقة المدرب" data-en="Client App: Create your account and wait for coach approval">دخول المشتركين: أنشئ حسابك وانتظر موافقة المدرب</p>
 
       <div class="social-links">
         <a class="social-btn" href="https://www.instagram.com/filtar_fitness" target="_blank" rel="noopener noreferrer">
@@ -1188,7 +1235,11 @@ footer a{color:var(--gold)}
   </div>
 </div>
 
-<a class="whatsapp" href="https://wa.me/966548836046" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">✆</a>
+<a class="whatsapp" href="https://wa.me/966545716392" target="_blank" rel="noopener noreferrer" aria-label="تواصل عبر واتساب">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.81 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/></svg>
+  <span data-ar="واتساب" data-en="WhatsApp">واتساب</span>
+</a>
+<button type="button" id="backToTop" class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">↑</button>
 
 <script>
 let currentLang = localStorage.getItem('filtar_site_lang') || 'ar';
@@ -1259,7 +1310,7 @@ function calcMacros(){
   const msg = currentLang === 'en'
     ? `Hello FILTAR FITNESS, my Calorie Calculator estimate:\nCalories: ${tdee} kcal\nProtein: ${prot}g | Carbs: ${carb}g | Fats: ${fat}g\nWeight: ${w}kg | Height: ${h}cm | Age: ${a}\nGoal: ${goalText}`
     : `مرحبا FILTAR FITNESS، نتيجة حاسبة السعرات (تقدير أولي):\nالسعرات: ${tdee} سعرة\nالبروتين: ${prot}g | الكارب: ${carb}g | الدهون: ${fat}g\nالوزن: ${w} كجم | الطول: ${h} سم | العمر: ${a}\nالهدف: ${goalText}`;
-  document.getElementById('calcWaBtn').href = 'https://wa.me/966548836046?text=' + encodeURIComponent(msg);
+  document.getElementById('calcWaBtn').href = 'https://wa.me/966545716392?text=' + encodeURIComponent(msg);
   document.getElementById('calcResult').classList.add('show');
 }
 function sendAssessment(){
@@ -1272,7 +1323,7 @@ function sendAssessment(){
   const msg = currentLang === 'en'
     ? `Hello FILTAR FITNESS, I would like an assessment:\nName: ${name}\nGoal: ${goal}\nLevel: ${level}\nNotes: ${notes}`
     : `مرحبا FILTAR FITNESS، أرغب في التقييم:\nالاسم: ${name}\nالهدف: ${goal}\nالمستوى: ${level}\nملاحظات: ${notes}`;
-  window["open"]('https://wa.me/966548836046?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+  window["open"]('https://wa.me/966545716392?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
 }
 function openModal(id){document.getElementById(id).classList.add('open');}
 function closeModal(id){document.getElementById(id).classList.remove('open');}
@@ -1288,6 +1339,11 @@ document.addEventListener('copy', (e) => {
 document.addEventListener('dragstart', (e) => {
   e.preventDefault();
 });
+
+window.addEventListener('scroll', () => {
+  const b = document.getElementById('backToTop');
+  if (b) b.classList.toggle('show', window.scrollY > 360);
+}, { passive: true });
 
 window.addEventListener('DOMContentLoaded', () => {
   if (localStorage.getItem('filtar_site_theme') === 'light') {
