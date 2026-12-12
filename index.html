@@ -504,9 +504,9 @@ section {
 /* About */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 20px;
-  align-items: stretch;
+  align-items: center;
 }
 
 .about-content-box {
@@ -541,14 +541,13 @@ section {
 }
 
 .about-frame {
+  width: 100%;
+  height: fit-content;
   border-radius: 22px;
   border: 2px solid var(--border-strong);
-  padding: 8px;
-  background: var(--panel);
+  padding: 0;
+  overflow: hidden;
   box-shadow: var(--shadow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   transition: border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
 }
 
@@ -561,10 +560,9 @@ section {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 520px;
+  aspect-ratio: var(--coach-ratio, auto);
   object-fit: contain;
-  border-radius: 16px;
-  filter: grayscale(100%) contrast(1.08);
+  border-radius: 0;
 }
 
 /* Grids & Cards */
@@ -1909,11 +1907,12 @@ body.light .op-error {
         </p>
         <div class="experience-pill" data-ar="5 سنوات من الخبرة المهنية" data-en="5 Years of Professional Experience">5 سنوات من الخبرة المهنية</div>
       </div>
-      <div class="about-frame">
-        <img class="about-image"
+      <div class="about-frame" id="coachFrame">
+        <img class="about-image" id="coachImage"
           src="%E2%80%AAcoach.jpg"
+          onload="syncCoachFrameRatio(this)"
           onerror="var s=['coach.jpg','https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/%E2%80%AAcoach.jpg','https://raw.githubusercontent.com/filtarboy-sudo/filtar-fitness/main/coach.jpg','logo.png.png'];var i=+(this.dataset.fbi||0);if(i<s.length){this.dataset.fbi=i+1;this.src=s[i];}"
-          alt="صورة المدرب محمد عبدالقادر" loading="lazy">
+          alt="صورة المدرب محمد عبدالقادر" loading="eager">
       </div>
     </div>
   </div>
@@ -2599,6 +2598,13 @@ let currentLang = localStorage.getItem('filtar_site_lang') || 'ar';
 let lastFocusedBeforeModal = null;
 let activeModalId = null;
 
+function syncCoachFrameRatio(img) {
+  if (!img || !img.naturalWidth || !img.naturalHeight) return;
+  const frame = img.closest('.about-frame');
+  if (!frame) return;
+  frame.style.setProperty('--coach-ratio', `${img.naturalWidth} / ${img.naturalHeight}`);
+}
+
 function getFocusableElements(container) {
   if (!container) return [];
   const selector = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -2891,6 +2897,10 @@ window.addEventListener('DOMContentLoaded', () => {
   }
   applyLang();
   initScrollReveal();
+  const coachImg = document.getElementById('coachImage');
+  if (coachImg && coachImg.complete) {
+    syncCoachFrameRatio(coachImg);
+  }
   if ('serviceWorker' in navigator) {
     navigator["serviceWorker"].register('sw.js').catch(() => {});
   }
