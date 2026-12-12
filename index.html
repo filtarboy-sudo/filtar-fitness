@@ -66,17 +66,17 @@
   --card-flat: #181611;
   --phone: #0d0c09;
   --phone-item: #181611;
-  --gold: #d5ad63;
-  --gold-light: #f4d99c;
-  --gold-deep: #b48635;
-  --gold-glow: rgba(213, 173, 99, 0.16);
-  --white: #f8f5ee;
-  --muted: #b8b0a1;
-  --border: rgba(213, 173, 99, 0.24);
-  --border-strong: rgba(213, 173, 99, 0.58);
-  --header-bg: rgba(9, 9, 7, 0.88);
+  --gold: #dfb86b;
+  --gold-light: #f6dfab;
+  --gold-deep: #be8e38;
+  --gold-glow: rgba(223, 184, 107, 0.16);
+  --white: #faf7f0;
+  --muted: #c9c1b2;
+  --border: rgba(223, 184, 107, 0.26);
+  --border-strong: rgba(223, 184, 107, 0.6);
+  --header-bg: rgba(9, 9, 7, 0.9);
   --shadow: 0 18px 46px rgba(0, 0, 0, 0.56);
-  --shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(244, 217, 156, 0.22);
+  --shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(246, 223, 171, 0.24);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -87,15 +87,15 @@ body.light {
   --card-flat: #ffffff;
   --phone: #ffffff;
   --phone-item: #f4efe4;
-  --gold: #9c7122;
-  --gold-light: #be8e35;
-  --gold-deep: #7f5915;
-  --gold-glow: rgba(156, 113, 34, 0.12);
+  --gold: #8c6218;
+  --gold-light: #a87620;
+  --gold-deep: #6e4c10;
+  --gold-glow: rgba(140, 98, 24, 0.12);
   --white: #17140f;
-  --muted: #554e42;
-  --border: rgba(156, 113, 34, 0.24);
-  --border-strong: rgba(156, 113, 34, 0.52);
-  --header-bg: rgba(246, 242, 233, 0.9);
+  --muted: #4b4439;
+  --border: rgba(140, 98, 24, 0.26);
+  --border-strong: rgba(140, 98, 24, 0.56);
+  --header-bg: rgba(246, 242, 233, 0.92);
   --shadow: 0 12px 30px rgba(23, 20, 15, 0.08);
   --shadow-hover: 0 18px 38px rgba(23, 20, 15, 0.13);
 }
@@ -113,20 +113,21 @@ section[id], div[id] {
   scroll-margin-top: 84px;
 }
 
-a, button, label, summary {
-  -webkit-tap-highlight-color: rgba(213, 173, 99, 0.2);
+a, button, label, summary, input, select, textarea {
+  -webkit-tap-highlight-color: rgba(223, 184, 107, 0.22);
 }
 
 body {
   margin: 0;
   background:
-    radial-gradient(ellipse 85% 45% at 50% -5%, rgba(213, 173, 99, 0.11), transparent 65%),
+    radial-gradient(ellipse 85% 45% at 50% -5%, rgba(223, 184, 107, 0.11), transparent 65%),
     var(--bg);
   color: var(--white);
   font-family: 'Cairo', sans-serif;
   font-size: clamp(15px, 1.05vw, 17px);
   line-height: 1.78;
   overflow-x: clip;
+  overflow-wrap: anywhere;
   transition: background 0.35s var(--ease-out), color 0.35s var(--ease-out);
 }
 
@@ -144,6 +145,10 @@ a {
   outline: 3px solid var(--gold-light);
   outline-offset: 3px;
   border-radius: 10px;
+}
+
+body.light :focus-visible {
+  outline-color: var(--gold);
 }
 
 .container {
@@ -266,7 +271,7 @@ body.light nav.desktop-nav a:hover {
   display: none;
   position: absolute;
   top: 78px;
-  inset-inline-start: 0;
+  inset-inline-end: 0;
   width: min(320px, 92vw);
   max-height: calc(100dvh - 96px);
   overflow-y: auto;
@@ -313,8 +318,12 @@ body.light nav.desktop-nav a:hover {
   justify-content: center;
   border: 1.5px solid var(--gold);
   background: var(--gold-glow);
-  color: var(--gold);
+  color: var(--gold-light);
   font-weight: 900;
+}
+
+body.light .shortcuts-menu a.menu-highlight {
+  color: var(--gold);
 }
 
 /* Buttons */
@@ -324,9 +333,10 @@ body.light nav.desktop-nav a:hover {
   justify-content: center;
   gap: 8px;
   min-height: 46px;
+  max-width: 100%;
   padding: 12px 22px;
   border-radius: 13px;
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 58%, var(--gold-deep) 100%);
+  background: linear-gradient(135deg, #f5deaa 0%, #dfb86b 58%, #be8e38 100%);
   color: #141008;
   font-weight: 900;
   font-family: inherit;
@@ -349,7 +359,7 @@ body.light nav.desktop-nav a:hover {
 }
 
 .btn-outline {
-  background: rgba(213, 173, 99, 0.06);
+  background: rgba(223, 184, 107, 0.08);
   color: var(--gold-light);
   box-shadow: none;
   border-color: var(--border-strong);
@@ -357,11 +367,11 @@ body.light nav.desktop-nav a:hover {
 
 body.light .btn-outline {
   color: var(--gold);
-  background: rgba(156, 113, 34, 0.05);
+  background: rgba(140, 98, 24, 0.06);
 }
 
 .btn-outline:hover {
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+  background: linear-gradient(135deg, #f5deaa 0%, #dfb86b 100%);
   color: #141008;
   border-color: var(--gold);
 }
@@ -375,15 +385,15 @@ body.light .btn-outline {
     radial-gradient(circle at 82% 24%, rgba(213, 173, 99, 0.2), transparent 46%),
     linear-gradient(95deg, rgba(7, 7, 6, 0.92) 15%, rgba(7, 7, 6, 0.72) 58%, rgba(7, 7, 6, 0.42) 100%),
     url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1800&q=85") center/cover;
-  color: #f8f5ee;
+  color: #faf7f0;
 }
 
 .hero-box {
   max-width: 700px;
   padding: clamp(24px, 4vw, 38px);
   border-radius: 24px;
-  background: rgba(12, 11, 9, 0.86);
-  border: 1.5px solid rgba(213, 173, 99, 0.5);
+  background: rgba(12, 11, 9, 0.88);
+  border: 1.5px solid rgba(223, 184, 107, 0.52);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
@@ -409,7 +419,7 @@ h1 span {
 }
 
 .hero p {
-  color: #ded8cc;
+  color: #e6e0d5;
   line-height: 1.85;
   font-size: clamp(15px, 1.2vw, 16.5px);
   margin: 0;
@@ -1023,7 +1033,7 @@ body.light .price-card.price-vip {
   gap: 4px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+  background: linear-gradient(135deg, #f5deaa 0%, #dfb86b 100%);
   color: #141008;
   font-size: 11.5px;
   font-weight: 900;
@@ -1079,8 +1089,8 @@ body.light .price-vip .price-now {
 .discount-pill {
   padding: 3px 10px;
   border-radius: 999px;
-  background: #b91c1c;
-  color: #fff;
+  background: #c52222;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 800;
 }
@@ -1098,7 +1108,7 @@ body.light .price-vip .price-now {
 }
 
 .price-vip .btn {
-  background: linear-gradient(135deg, #f8e5b8 0%, #d5ad63 55%, #b48635 100%);
+  background: linear-gradient(135deg, #f8e5b8 0%, #dfb86b 55%, #be8e38 100%);
   box-shadow: 0 10px 24px rgba(213, 173, 99, 0.34);
 }
 
@@ -1263,7 +1273,7 @@ body.light .op-selected-pkg {
   background:
     linear-gradient(rgba(7, 7, 6, 0.9), rgba(7, 7, 6, 0.92)),
     url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=85") center/cover;
-  color: #f8f5ee;
+  color: #faf7f0;
 }
 
 .contact-box {
@@ -1272,19 +1282,19 @@ body.light .op-selected-pkg {
   padding: clamp(24px, 4vw, 34px);
   border-radius: 24px;
   background: rgba(12, 11, 9, 0.88);
-  border: 1.5px solid rgba(213, 173, 99, 0.5);
+  border: 1.5px solid rgba(223, 184, 107, 0.52);
   box-shadow: var(--shadow);
 }
 
 .contact p {
-  color: #d6d0c4;
+  color: #e0dad0;
   line-height: 1.85;
   margin: 8px 0;
 }
 
 .contact .section-desc {
   margin: 8px auto;
-  color: #c7c1b5;
+  color: #d2ccc0;
 }
 
 .contact .actions {
@@ -1307,8 +1317,8 @@ body.light .op-selected-pkg {
   padding: 9px 16px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(213, 173, 99, 0.45);
-  color: #f8f5ee;
+  border: 1px solid rgba(223, 184, 107, 0.48);
+  color: #faf7f0;
   font-size: 13.5px;
   font-weight: 700;
   transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
@@ -1391,6 +1401,7 @@ footer a {
   padding: 24px;
   position: relative;
   max-height: 85vh;
+  max-height: 85dvh;
   overflow-y: auto;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
 }
@@ -1429,6 +1440,10 @@ footer a {
   font-weight: 800;
 }
 
+html[dir="ltr"] .modal-close {
+  float: right;
+}
+
 /* Floating Actions */
 .whatsapp {
   position: fixed;
@@ -1453,7 +1468,7 @@ footer a {
 
 .whatsapp:hover {
   transform: translateY(-2px);
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+  background: linear-gradient(135deg, #f5deaa 0%, #dfb86b 100%);
   color: #141008;
 }
 
@@ -1521,6 +1536,10 @@ body.light .app-entry-note {
 
 .op-group {
   margin-top: 18px;
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
 }
 
 .op-group-label {
@@ -1529,6 +1548,7 @@ body.light .app-entry-note {
   font-weight: 800;
   color: var(--gold);
   margin-bottom: 8px;
+  padding: 0;
 }
 
 .op-chips {
@@ -1598,15 +1618,16 @@ body.light .op-chip:has(input:checked) {
   padding: 11px 14px;
   border-radius: 11px;
   background: rgba(224, 82, 82, 0.16);
-  border: 1.5px solid rgba(224, 82, 82, 0.6);
-  color: #fca5a5;
+  border: 1.5px solid rgba(224, 82, 82, 0.65);
+  color: #fecaca;
   font-size: 13.5px;
   font-weight: 700;
 }
 
 body.light .op-error {
   color: #991b1b;
-  background: rgba(220, 38, 38, 0.1);
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(153, 27, 27, 0.55);
 }
 
 .op-error.show {
@@ -1623,6 +1644,7 @@ body.light .op-error {
   line-height: 1.85;
   color: var(--white);
   white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .op-modal-actions {
@@ -2130,7 +2152,7 @@ body.light .op-error {
         <button type="button" class="btn" onclick="calcMacros()" data-ar="احسب احتياجي الآن" data-en="Calculate Now">احسب احتياجي الآن</button>
       </div>
 
-      <div class="calc-result" id="calcResult">
+      <div class="calc-result" id="calcResult" aria-live="polite" aria-atomic="true">
         <div class="calc-lock-card">
           <strong style="display:block;color:var(--gold);font-size:17px;margin-bottom:4px" data-ar="التقدير الأولي لاحتياجك اليومي" data-en="Preliminary Daily Estimate">التقدير الأولي لاحتياجك اليومي</strong>
           <div class="calc-metrics">
@@ -2296,7 +2318,7 @@ body.light .op-error {
 
     <div class="tool-box">
       <form id="orderProgramForm" onsubmit="event.preventDefault();submitOrderProgram();" novalidate>
-        <div class="op-selected-pkg" id="opSelectedPkgBox">
+        <div class="op-selected-pkg" id="opSelectedPkgBox" aria-live="polite">
           <span id="opSelectedPkgText"></span>
           <button type="button" class="op-pkg-clear" onclick="clearSelectedPackage()" data-ar="إلغاء التحديد" data-en="Clear">إلغاء التحديد</button>
         </div>
@@ -2334,8 +2356,8 @@ body.light .op-error {
           </div>
         </div>
 
-        <div class="op-group">
-          <span class="op-group-label" data-ar="الهدف الرياضي (يمكنك اختيار هدف أو أكثر) *" data-en="Sports Goal (select one or more) *">الهدف الرياضي (يمكنك اختيار هدف أو أكثر) *</span>
+        <fieldset class="op-group">
+          <legend class="op-group-label" data-ar="الهدف الرياضي (يمكنك اختيار هدف أو أكثر) *" data-en="Sports Goal (select one or more) *">الهدف الرياضي (يمكنك اختيار هدف أو أكثر) *</legend>
           <div class="op-chips" id="opGoalsGroup">
             <label class="op-chip">
               <input type="checkbox" name="opGoal" value="muscle">
@@ -2358,10 +2380,10 @@ body.light .op-error {
               <span data-ar="الإعداد البدني للاعبي كرة القدم" data-en="Football Physical Conditioning">الإعداد البدني للاعبي كرة القدم</span>
             </label>
           </div>
-        </div>
+        </fieldset>
 
-        <div class="op-group">
-          <span class="op-group-label" data-ar="الخدمة المطلوبة *" data-en="Requested Service *">الخدمة المطلوبة *</span>
+        <fieldset class="op-group">
+          <legend class="op-group-label" data-ar="الخدمة المطلوبة *" data-en="Requested Service *">الخدمة المطلوبة *</legend>
           <div class="op-chips" id="opServiceGroup">
             <label class="op-chip">
               <input type="radio" name="opService" value="pt" checked>
@@ -2380,7 +2402,7 @@ body.light .op-error {
               <span data-ar="متابعة تدريب وتغذية" data-en="Training & Nutrition Coaching">متابعة تدريب وتغذية</span>
             </label>
           </div>
-        </div>
+        </fieldset>
 
         <div class="field" style="margin-top:16px">
           <label for="opNotes" data-ar="معلومات إضافية أو استفسار (اختياري)" data-en="Additional Details or Inquiry (Optional)">معلومات إضافية أو استفسار (اختياري)</label>
@@ -2391,7 +2413,7 @@ body.light .op-error {
           تنبيه الخصوصية: عند تأكيد الطلب، سيتم إرسال البيانات التي أدخلتها إلى خدمة واتساب الخارجية للتواصل مع المدرب، وإرسال الطلب لا يعني تأكيد الاشتراك تلقائياً.
         </div>
 
-        <div class="op-error" id="opError" role="alert"></div>
+        <div class="op-error" id="opError" role="alert" aria-live="assertive"></div>
 
         <div style="margin-top:16px">
           <button type="submit" class="btn" id="opSubmitBtn" data-ar="إرسال طلب الاشتراك" data-en="Submit Subscription Request">إرسال طلب الاشتراك</button>
@@ -2517,8 +2539,8 @@ body.light .op-error {
       <a class="social-btn" href="https://www.snapchat.com/add/filtarboy" target="_blank" rel="noopener noreferrer">Snapchat</a>
     </div>
     <div class="legal-links">
-      <button type="button" onclick="openModal('privacyModal')" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</button>
-      <button type="button" onclick="openModal('termsModal')" data-ar="الشروط والأحكام" data-en="Terms & Conditions">الشروط والأحكام</button>
+      <button type="button" onclick="openModal('privacyModal', this)" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</button>
+      <button type="button" onclick="openModal('termsModal', this)" data-ar="الشروط والأحكام" data-en="Terms & Conditions">الشروط والأحكام</button>
     </div>
   </div>
 </footer>
@@ -2528,7 +2550,7 @@ body.light .op-error {
     <button type="button" class="modal-close" onclick="closeModal('opConfirmModal')" aria-label="إغلاق">✕</button>
     <h3 id="opConfirmTitle" data-ar="تأكيد إرسال طلب البرنامج" data-en="Confirm Program Request">تأكيد إرسال طلب البرنامج</h3>
     <p data-ar="راجع ملخص بياناتك قبل الانتقال إلى واتساب. إرسال الطلب لا يعني تأكيد الاشتراك تلقائياً." data-en="Review your details before opening WhatsApp. Submitting does not automatically confirm a subscription.">راجع ملخص بياناتك قبل الانتقال إلى واتساب. إرسال الطلب لا يعني تأكيد الاشتراك تلقائياً.</p>
-    <div class="op-summary-box" id="opConfirmSummary"></div>
+    <div class="op-summary-box" id="opConfirmSummary" aria-live="polite"></div>
     <div class="op-modal-actions">
       <button type="button" class="btn" id="opConfirmGoBtn" onclick="confirmOrderWhatsApp()" data-ar="تأكيد والانتقال إلى واتساب" data-en="Confirm & Open WhatsApp">تأكيد والانتقال إلى واتساب</button>
       <button type="button" class="btn btn-outline" onclick="closeModal('opConfirmModal')" data-ar="تعديل البيانات" data-en="Edit Details">تعديل البيانات</button>
@@ -2574,6 +2596,17 @@ body.light .op-error {
 
 <script>
 let currentLang = localStorage.getItem('filtar_site_lang') || 'ar';
+let lastFocusedBeforeModal = null;
+let activeModalId = null;
+
+function getFocusableElements(container) {
+  if (!container) return [];
+  const selector = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  return Array.from(container.querySelectorAll(selector)).filter(el => {
+    const style = window.getComputedStyle(el);
+    return style.display !== 'none' && style.visibility !== 'hidden' && el.offsetParent !== null;
+  });
+}
 
 function toggleMenu() {
   const m = document.getElementById('shortcutsMenu');
@@ -2581,14 +2614,22 @@ function toggleMenu() {
   const open = m.classList.toggle('open');
   b.setAttribute('aria-expanded', String(open));
   b.textContent = open ? '✕' : '☰';
+  if (open) {
+    const items = getFocusableElements(m);
+    if (items.length) items[0].focus();
+  }
 }
 
-function closeMenu() {
+function closeMenu(returnFocus = false) {
   const m = document.getElementById('shortcutsMenu');
   const b = document.getElementById('menuBtn');
+  const wasOpen = m.classList.contains('open');
   m.classList.remove('open');
   b.setAttribute('aria-expanded', 'false');
   b.textContent = '☰';
+  if (returnFocus && wasOpen && b) {
+    b.focus();
+  }
 }
 
 function toggleTheme() {
@@ -2732,7 +2773,7 @@ function submitOrderProgram() {
 
   pendingOrderWaUrl = 'https://wa.me/966545716392?text=' + encodeURIComponent(msg);
   document.getElementById('opConfirmSummary').textContent = msg;
-  openModal('opConfirmModal');
+  openModal('opConfirmModal', document.getElementById('opSubmitBtn'));
 }
 
 function confirmOrderWhatsApp() {
@@ -2753,18 +2794,70 @@ function confirmOrderWhatsApp() {
   }
 }
 
-function openModal(id) {
-  document.getElementById(id).classList.add('open');
+function openModal(id, triggerEl) {
+  const modal = document.getElementById(id);
+  if (!modal) return;
+  lastFocusedBeforeModal = triggerEl || document.activeElement;
+  activeModalId = id;
+  modal.classList.add('open');
+  const box = modal.querySelector('.modal-box');
+  if (box) box.scrollTop = 0;
+  const focusables = getFocusableElements(modal);
+  if (focusables.length) {
+    setTimeout(() => focusables[0].focus(), 0);
+  }
 }
 
 function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
+  const targetId = id || activeModalId;
+  if (!targetId) return;
+  const modal = document.getElementById(targetId);
+  if (modal) modal.classList.remove('open');
+  if (activeModalId === targetId) {
+    activeModalId = null;
+  }
+  const opener = lastFocusedBeforeModal;
+  lastFocusedBeforeModal = null;
+  if (opener && typeof opener.focus === 'function' && opener.isConnected) {
+    setTimeout(() => opener.focus(), 0);
+  }
 }
 
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('shortcutsMenu');
+  const menuBtn = document.getElementById('menuBtn');
+  if (menu && menu.classList.contains('open') && !menu.contains(e.target) && !menuBtn.contains(e.target)) {
+    closeMenu(false);
+  }
+});
+
 document.addEventListener('keydown', (e) => {
+  if (activeModalId) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal(activeModalId);
+      return;
+    }
+    if (e.key === 'Tab') {
+      const modal = document.getElementById(activeModalId);
+      const focusables = getFocusableElements(modal);
+      if (focusables.length > 0) {
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+    return;
+  }
+
   if (e.key === 'Escape') {
-    closeMenu();
-    document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+    closeMenu(true);
   }
 });
 
